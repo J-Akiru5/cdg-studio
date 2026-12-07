@@ -42,7 +42,7 @@ export default function WorkPage() {
         <div className="shell">
           <WorkGallery />
 
-          <p className="mono-note mt-12 max-w-2xl">
+          <p className="mono-note mx-auto mt-12 max-w-2xl text-center">
             Portfolio images and captions are visual placeholders, not confirmed
             CDG projects. Replace with approved client work before launch.
           </p>

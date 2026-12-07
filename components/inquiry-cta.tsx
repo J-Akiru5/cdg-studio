@@ -12,9 +12,9 @@ type InquiryCtaProps = {
 };
 
 export default function InquiryCta({
-  image = "/images/contact.jpg",
+  image = "/images/cta-wide.jpg",
   alt = "Hand writing on a printed document at a desk",
-  caption = "FIG. 05 — THE FIRST MARK",
+  caption = "FIG. 05 — PAPER / INK / DETAIL",
   eyebrow = "05 / Start a conversation",
   heading = (
     <>
@@ -26,40 +26,45 @@ export default function InquiryCta({
   copy = "Tell us a little about what you’re working on. We’ll take it from there.",
 }: InquiryCtaProps) {
   return (
-    <section className="section section-rule">
-      <div className="shell">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6" data-reveal>
-            <p className="eyebrow-row micro text-accent">{eyebrow}</p>
-            <h2 className="h2 mt-6">{heading}</h2>
-            <p className="lead mt-6">{copy}</p>
+    <section className="section-rule">
+      <div className="shell section text-center">
+        <p className="eyebrow-center micro text-accent">{eyebrow}</p>
+        <h2 className="h2 mx-auto mt-6 max-w-4xl">{heading}</h2>
+        <p className="lead mx-auto mt-6 max-w-xl">{copy}</p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Link href="/contact" className="btn">
-                <span>Make an inquiry</span>
-                <ArrowUpRight className="arrow h-3.5 w-3.5" />
-              </Link>
-              <span className="mono-note max-w-[190px]">
-                No obligation. Reply details to be confirmed.
-              </span>
-            </div>
-          </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+          <Link href="/contact" className="btn">
+            <span>Make an inquiry</span>
+            <ArrowUpRight className="arrow h-3.5 w-3.5" />
+          </Link>
+          <span className="mono-note max-w-[200px] text-left">
+            No obligation. Reply details to be confirmed.
+          </span>
+        </div>
+      </div>
 
-          <div className="lg:col-span-5 lg:col-start-8" data-reveal>
-            <div className="relative aspect-[5/4] overflow-hidden" data-parallax>
-              <Image
-                src={image}
-                alt={alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="mt-3 flex items-start justify-between gap-4">
-              <span className="mono-note">{caption}</span>
-              <span className="mono-note text-accent">PLACEHOLDER</span>
-            </div>
-          </div>
+      <div
+        className="relative h-[46vh] min-h-[320px] w-full overflow-hidden"
+        data-reveal
+      >
+        <div className="absolute inset-0" data-parallax>
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
+          aria-hidden="true"
+        />
+
+        <div className="shell absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 pb-5">
+          <span className="micro text-cream">{caption}</span>
+          <span className="micro text-cream/70">PLACEHOLDER</span>
         </div>
       </div>
     </section>

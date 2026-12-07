@@ -120,50 +120,54 @@ export default function ContactForm() {
         ref={successRef}
         role="status"
         tabIndex={-1}
-        className="scroll-mt-28 border border-line bg-cream/40 p-6 focus:outline-none sm:p-9"
+        className="scroll-mt-28 border border-line bg-cream/40 p-6 focus:outline-none sm:p-10 lg:p-12"
       >
         <div className="flex items-start justify-between gap-4">
           <Check className="form-check h-14 w-14 text-accent" />
           <span className="micro text-muted">Preview / 01</span>
         </div>
 
-        <p className="eyebrow-row micro mt-8 text-accent">
-          Preview complete
-        </p>
-        <h3 className="h2 mt-4 text-[clamp(2rem,3.2vw,2.9rem)]">
-          Thank you, {firstName}.
-        </h3>
-        <p className="body-copy mt-4 max-w-md">
-          Your inquiry preview is ready — but nothing has been sent. This
-          concept form is not connected to an email or inquiry system.
-        </p>
+        <div className="mt-8 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="eyebrow-row micro text-accent">
+              Preview complete
+            </p>
+            <h3 className="h2 mt-4 text-[clamp(2rem,3.2vw,2.9rem)]">
+              Thank you, {firstName}.
+            </h3>
+            <p className="body-copy mt-4 max-w-md">
+              Your inquiry preview is ready — but nothing has been sent. This
+              concept form is not connected to an email or inquiry system.
+            </p>
 
-        <dl className="mt-8 border-t border-line">
-          {[
-            ["Interest", interest],
-            ["Email", values.email],
-            ["Phone", values.phone || "Not provided"],
-            ["Message", values.message],
-          ].map(([label, value]) => (
-            <div
-              key={label}
-              className="grid grid-cols-[90px_1fr] gap-4 border-b border-line py-3"
-            >
-              <dt className="micro text-muted">{label}</dt>
-              <dd className="text-sm break-words">{value}</dd>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <button type="button" className="text-link" onClick={reset}>
+                Start another inquiry
+                <ArrowRight className="arrow h-3 w-3" />
+              </button>
+              <Link href="/" className="text-link">
+                Back to home
+                <ArrowUpRight className="arrow h-3 w-3" />
+              </Link>
             </div>
-          ))}
-        </dl>
+          </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-6">
-          <button type="button" className="text-link" onClick={reset}>
-            Start another inquiry
-            <ArrowRight className="arrow h-3 w-3" />
-          </button>
-          <Link href="/" className="text-link">
-            Back to home
-            <ArrowUpRight className="arrow h-3 w-3" />
-          </Link>
+          <dl className="border-t border-line lg:col-span-5 lg:col-start-8">
+            {[
+              ["Interest", interest],
+              ["Email", values.email],
+              ["Phone", values.phone || "Not provided"],
+              ["Message", values.message],
+            ].map(([label, value]) => (
+              <div
+                key={label}
+                className="grid grid-cols-[90px_1fr] gap-4 border-b border-line py-3 sm:grid-cols-[120px_1fr]"
+              >
+                <dt className="micro text-muted">{label}</dt>
+                <dd className="text-sm break-words">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     );
@@ -173,14 +177,14 @@ export default function ContactForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="border border-line bg-cream/40 p-6 sm:p-9"
+      className="border border-line bg-cream/40 p-6 sm:p-10 lg:p-12"
     >
       <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
         <span className="micro text-muted">Inquiry form</span>
         <span className="micro text-accent">Prototype / 01</span>
       </div>
 
-      <div className="mt-8 grid gap-7 sm:grid-cols-2">
+      <div className="mt-8 grid gap-7 md:grid-cols-3">
         <div className="field">
           <label htmlFor="name">Your name *</label>
           <input
@@ -221,7 +225,7 @@ export default function ContactForm() {
           ) : null}
         </div>
 
-        <div className="field sm:col-span-2">
+        <div className="field">
           <label htmlFor="phone">Contact number (optional)</label>
           <input
             id="phone"

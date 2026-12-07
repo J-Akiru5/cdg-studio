@@ -16,31 +16,31 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <p className="eyebrow-row micro text-accent">
-                02 / Capabilities
-              </p>
-              <h2 className="h2 mt-6">
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">Practical expertise.</span>
+          <div className="text-center">
+            <p className="eyebrow-center micro text-accent">
+              02 / Capabilities
+            </p>
+            <h2 className="h2 mx-auto mt-6 max-w-4xl">
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">Practical expertise.</span>
+              </span>
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">
+                  <em>Thoughtful execution.</em>
                 </span>
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">
-                    <em>Thoughtful execution.</em>
-                  </span>
-                </span>
-              </h2>
-            </div>
-
-            <p className="small lg:col-span-3 lg:col-start-10" data-reveal>
+              </span>
+            </h2>
+            <p
+              className="lead mx-auto mt-6 max-w-2xl"
+              data-reveal
+            >
               A clear overview of the studio&rsquo;s core offerings. Categories
               are provisional and will be revised after the client discovery
               meeting.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-x-6 md:mt-16 md:grid-cols-3">
+          <div className="mt-14 grid gap-x-8 md:grid-cols-3">
             {capabilities.map((capability) => (
               <Link
                 key={capability.no}
@@ -61,7 +61,7 @@ export default function HomePage() {
                   <h3 className="cap-title h3 text-[1.35rem]">
                     {capability.title}
                   </h3>
-                  <p className="small mt-3 max-w-[270px]">
+                  <p className="small mt-3 max-w-[300px]">
                     {capability.description}
                   </p>
                 </div>
@@ -69,7 +69,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-10 flex flex-col items-center gap-4 text-center">
             <Link href="/services" className="text-link">
               See all services
               <ArrowUpRight className="arrow h-3 w-3" />
@@ -81,58 +81,56 @@ export default function HomePage() {
 
       <section className="dark-band on-dark">
         <div className="shell section">
-          <div className="grid items-center gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="eyebrow-row micro text-accent-soft">
-                03 / The approach
-              </p>
-              <h2 className="h2 mt-6">
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">Good work deserves</span>
+          <div className="text-center">
+            <p className="eyebrow-center micro text-accent-soft">
+              03 / The approach
+            </p>
+            <h2 className="h2 mx-auto mt-6 max-w-4xl">
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">Good work deserves</span>
+              </span>
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">
+                  to be <em>presented well.</em>
                 </span>
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">
-                    to be <em>presented well.</em>
-                  </span>
-                </span>
-              </h2>
-              <p className="lead mt-7">
-                From technical accuracy to the finished sheet, every stage
-                should feel considered. CDG&rsquo;s story and exact service
-                promise will be shaped with the team.
-              </p>
+              </span>
+            </h2>
+            <p className="lead mx-auto mt-6 max-w-xl">
+              From technical accuracy to the finished sheet, every stage should
+              feel considered. CDG&rsquo;s story and exact service promise will
+              be shaped with the team.
+            </p>
 
-              <div className="mt-9">
-                <Link href="/studio" className="btn btn-outline">
-                  <span>Discover the studio</span>
-                  <ArrowUpRight className="arrow h-3.5 w-3.5" />
-                </Link>
-              </div>
-
-              <div className="mt-12 grid grid-cols-3 gap-5 border-t border-line-dark pt-6">
-                <div>
-                  <span className="micro text-muted-dark">Method</span>
-                  <p className="mt-2 text-sm">Think first</p>
-                </div>
-                <div>
-                  <span className="micro text-muted-dark">Standard</span>
-                  <p className="mt-2 text-sm">Check twice</p>
-                </div>
-                <div>
-                  <span className="micro text-muted-dark">Output</span>
-                  <p className="mt-2 text-sm">Finish well</p>
-                </div>
-              </div>
+            <div className="mt-8 flex justify-center">
+              <Link href="/studio" className="btn btn-outline">
+                <span>Discover the studio</span>
+                <ArrowUpRight className="arrow h-3.5 w-3.5" />
+              </Link>
             </div>
+          </div>
 
-            <div className="lg:col-span-6 lg:col-start-7">
-              <ElevationDrawing />
-              <div className="mt-5 flex items-start justify-between gap-4 border-t border-line-dark pt-3">
-                <span className="micro text-muted-dark">
-                  FIG. 02 — NORTH ELEVATION
-                </span>
-                <span className="micro text-muted-dark">SCALE 1:100</span>
-              </div>
+          <div className="mx-auto mt-16 max-w-[1100px]">
+            <ElevationDrawing />
+            <div className="mt-5 flex items-center justify-between gap-4 border-t border-line-dark pt-3">
+              <span className="micro text-muted-dark">
+                FIG. 02 — NORTH ELEVATION
+              </span>
+              <span className="micro text-muted-dark">SCALE 1:100</span>
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-3 gap-6 border-t border-line-dark pt-6 text-center">
+            <div>
+              <span className="micro text-muted-dark">Method</span>
+              <p className="mt-2 text-sm">Think first</p>
+            </div>
+            <div>
+              <span className="micro text-muted-dark">Standard</span>
+              <p className="mt-2 text-sm">Check twice</p>
+            </div>
+            <div>
+              <span className="micro text-muted-dark">Output</span>
+              <p className="mt-2 text-sm">Finish well</p>
             </div>
           </div>
         </div>
@@ -140,23 +138,26 @@ export default function HomePage() {
 
       <section className="section">
         <div className="shell">
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow-row micro text-accent">
-                04 / Selected work
-              </p>
-              <h2 className="h2 mt-6">
-                Ideas, in <em>detail.</em>
-              </h2>
+          <div className="text-center">
+            <p className="eyebrow-center micro text-accent">
+              04 / Selected work
+            </p>
+            <h2 className="h2 mx-auto mt-6">
+              Ideas, in <em>detail.</em>
+            </h2>
+            <p className="lead mx-auto mt-5 max-w-xl">
+              A visual archive for form, documentation and print — a first look
+              at the work behind the sheets.
+            </p>
+            <div className="mt-6">
+              <Link href="/work" className="text-link">
+                View all studies
+                <ArrowUpRight className="arrow h-3 w-3" />
+              </Link>
             </div>
-
-            <Link href="/work" className="text-link w-fit">
-              View all studies
-              <ArrowUpRight className="arrow h-3 w-3" />
-            </Link>
           </div>
 
-          <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
             {projects.slice(0, 3).map((project) => (
               <Link
                 key={project.slug}
@@ -191,7 +192,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <p className="mono-note mt-10">
+          <p className="mono-note mt-12 text-center">
             Visual placeholders — not confirmed CDG projects.
           </p>
         </div>

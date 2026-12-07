@@ -132,9 +132,9 @@ html.lenis body {
 
 .shell {
   width: 100%;
-  max-width: 1440px;
+  max-width: none;
   margin-inline: auto;
-  padding-inline: clamp(20px, 5.2vw, 80px);
+  padding-inline: clamp(20px, 3.2vw, 64px);
 }
 
 .micro {
@@ -146,6 +146,7 @@ html.lenis body {
 }
 
 .h1,
+.h1-hero,
 .h2,
 .h3,
 .display {
@@ -154,18 +155,24 @@ html.lenis body {
 }
 
 .h1 {
-  font-size: clamp(3.15rem, 9.4vw, 8.4rem);
+  font-size: clamp(3rem, 9.6vw, 10.5rem);
   line-height: 0.9;
   letter-spacing: -0.035em;
 }
 
+.h1-hero {
+  font-size: clamp(3rem, 10vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
 .h1-page {
-  font-size: clamp(2.9rem, 8.4vw, 7.4rem);
-  line-height: 0.94;
+  font-size: clamp(2.8rem, 8.6vw, 9rem);
+  line-height: 0.92;
 }
 
 .h2 {
-  font-size: clamp(2.35rem, 4.8vw, 4.6rem);
+  font-size: clamp(2.35rem, 4.8vw, 5rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
@@ -179,6 +186,7 @@ html.lenis body {
 }
 
 .h1 em,
+.h1-hero em,
 .h2 em,
 .display em {
   font-style: italic;
@@ -254,6 +262,27 @@ html.lenis body {
   height: 1px;
   background: var(--color-accent);
   flex: none;
+}
+
+.eyebrow-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.eyebrow-center::before,
+.eyebrow-center::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--color-accent);
+  flex: none;
+}
+
+.on-dark .eyebrow-center::before,
+.on-dark .eyebrow-center::after {
+  background: var(--color-accent-soft);
 }
 
 .mask {
@@ -683,17 +712,45 @@ html.lenis body {
 /*  Hero                                                               */
 /* ------------------------------------------------------------------ */
 
-.hero {
-  padding-block: clamp(48px, 7vw, 104px) clamp(44px, 6vw, 80px);
+.hero-linear {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgba(30, 31, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 31, 26, 0.035) 1px, transparent 1px);
+  background-size: 92px 92px;
+  background-position: center top;
 }
 
-.hero-media {
+.hero-linear::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 0%,
+    rgba(159, 89, 65, 0.1),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.hero-linear__inner {
   position: relative;
+  z-index: 1;
+  padding-top: clamp(52px, 7vw, 108px);
+  padding-bottom: clamp(42px, 5vw, 76px);
+  text-align: center;
+}
+
+.hero-band {
+  position: relative;
+  height: clamp(320px, 58vh, 720px);
   overflow: hidden;
   background: var(--color-paper-deep);
 }
 
-.hero-media img {
+.hero-band img {
   object-fit: cover;
 }
 
@@ -703,7 +760,7 @@ html.lenis body {
 }
 
 /* A quiet warm grade keeps the photography in the paper palette. */
-.hero-media img,
+.hero-band img,
 .work-media img,
 [data-parallax] img {
   filter: saturate(0.88) contrast(1.02) sepia(0.05);
@@ -718,53 +775,6 @@ html.lenis body {
 
 .muted-photo {
   filter: saturate(0.3) contrast(1.05) sepia(0.16) brightness(0.98) !important;
-}
-
-.hero-media {
-  outline: 1px solid rgba(30, 31, 26, 0.08);
-  outline-offset: -1px;
-}
-
-.hero-frame {
-  position: absolute;
-  inset: 18px -18px -18px 18px;
-  border: 1px solid var(--color-line);
-  pointer-events: none;
-}
-
-.corner-tick {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-color: var(--color-accent);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.corner-tick.tl {
-  top: 0;
-  left: 0;
-  border-width: 1px 0 0 1px;
-}
-.corner-tick.tr {
-  top: 0;
-  right: 0;
-  border-width: 1px 1px 0 0;
-}
-.corner-tick.bl {
-  bottom: 0;
-  left: 0;
-  border-width: 0 0 1px 1px;
-}
-.corner-tick.br {
-  bottom: 0;
-  right: 0;
-  border-width: 0 1px 1px 0;
-}
-
-.hero-foot {
-  border-top: 1px solid var(--color-line);
-  padding-block: 18px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1544,10 +1554,6 @@ html.has-custom-cursor select {
 @media (max-width: 767px) {
   .site-header {
     height: 68px;
-  }
-
-  .hero-frame {
-    inset: 10px -10px -10px 10px;
   }
 
   .footer-wordmark {

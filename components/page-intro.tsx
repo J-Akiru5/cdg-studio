@@ -16,30 +16,26 @@ export default function PageIntro({
   return (
     <section
       data-page-intro
-      className="shell border-b border-line pb-10 pt-[clamp(46px,6.5vw,92px)] md:pb-12"
+      className="shell border-b border-line pb-10 pt-[clamp(50px,6.5vw,100px)] text-center md:pb-12"
     >
-      <div className="grid grid-cols-12 gap-x-6 gap-y-10">
-        <div className="col-span-12 lg:col-span-8">
-          <p className="eyebrow-row micro text-accent" data-intro-fade>
-            {eyebrow}
-          </p>
-          <h1 className="h1 h1-page mt-6">{title}</h1>
-        </div>
+      <p className="eyebrow-center micro text-accent" data-intro-fade>
+        {eyebrow}
+      </p>
 
-        <div className="col-span-12 flex flex-col justify-end gap-7 lg:col-span-4 lg:pb-1">
-          <p className="lead" data-intro-fade>
-            {lead}
-          </p>
-          {aside ? (
-            <div
-              className="border-t border-line pt-4"
-              data-intro-fade
-            >
-              {aside}
-            </div>
-          ) : null}
+      <h1 className="h1 h1-page mx-auto mt-7 max-w-[1500px]">{title}</h1>
+
+      <p className="lead mx-auto mt-7 max-w-2xl" data-intro-fade>
+        {lead}
+      </p>
+
+      {aside ? (
+        <div
+          className="mx-auto mt-8 max-w-xl border-t border-line pt-4"
+          data-intro-fade
+        >
+          {aside}
         </div>
-      </div>
+      ) : null}
 
       <div className="mt-10 h-px w-full bg-line" data-intro-rule />
     </section>

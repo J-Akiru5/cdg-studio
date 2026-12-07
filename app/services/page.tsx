@@ -53,50 +53,48 @@ export default function ServicesPage() {
 
       <section className="section section-rule">
         <div className="shell">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="eyebrow-row micro text-accent">
-                02 / How it moves
-              </p>
-              <h2 className="h2 mt-6">
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">A clear path from</span>
+          <div className="text-center">
+            <p className="eyebrow-center micro text-accent">
+              02 / How it moves
+            </p>
+            <h2 className="h2 mx-auto mt-6 max-w-3xl">
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">A clear path from</span>
+              </span>
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">
+                  brief to <em>print.</em>
                 </span>
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">
-                    brief to <em>print.</em>
-                  </span>
-                </span>
-              </h2>
-              <p className="lead mt-6">
-                A working method, not a promise: understand the ask, develop
-                the work, check it carefully, then finish it well.
-              </p>
-            </div>
+              </span>
+            </h2>
+            <p className="lead mx-auto mt-6 max-w-xl">
+              A working method, not a promise: understand the ask, develop the
+              work, check it carefully, then finish it well.
+            </p>
+          </div>
 
-            <div className="lg:col-span-7 lg:col-start-6">
-              <div className="process-track">
-                <div className="process-line hidden md:block" />
+          <div className="process-track mt-14">
+            <div className="process-line hidden md:block" />
+            <div
+              className="process-line-fill hidden md:block"
+              data-process-line
+            />
+
+            <div className="grid gap-8 md:grid-cols-4 md:gap-8">
+              {processSteps.map((step) => (
                 <div
-                  className="process-line-fill hidden md:block"
-                  data-process-line
-                />
-
-                <div className="grid gap-8 md:grid-cols-4 md:gap-5">
-                  {processSteps.map((step) => (
-                    <div
-                      key={step.no}
-                      className="relative border-t border-line pt-6 md:border-0 md:pt-8"
-                      data-reveal
-                    >
-                      <span className="absolute -top-[4px] left-0 hidden h-[9px] w-[9px] rounded-full border border-accent bg-paper md:block" />
-                      <span className="micro text-accent">{step.no}</span>
-                      <h3 className="h3 mt-4">{step.title}</h3>
-                      <p className="small mt-2">{step.description}</p>
-                    </div>
-                  ))}
+                  key={step.no}
+                  className="relative border-t border-line pt-6 md:border-0 md:pt-8"
+                  data-reveal
+                >
+                  <span className="absolute -top-[4px] left-0 hidden h-[9px] w-[9px] rounded-full border border-accent bg-paper md:block" />
+                  <span className="micro text-accent">{step.no}</span>
+                  <h3 className="h3 mt-4">{step.title}</h3>
+                  <p className="small mt-2 max-w-[280px]">
+                    {step.description}
+                  </p>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -104,42 +102,39 @@ export default function ServicesPage() {
 
       <section className="section section-rule">
         <div className="shell">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="eyebrow-row micro text-accent">
-                03 / A note on specifications
-              </p>
-              <h2 className="h2 mt-6">
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">Details make</span>
+          <div className="text-center">
+            <p className="eyebrow-center micro text-accent">
+              03 / A note on specifications
+            </p>
+            <h2 className="h2 mx-auto mt-6 max-w-3xl">
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">Details make</span>
+              </span>
+              <span data-scroll-mask className="mask">
+                <span className="mask-inner">
+                  <em>the difference.</em>
                 </span>
-                <span data-scroll-mask className="mask">
-                  <span className="mask-inner">
-                    <em>the difference.</em>
-                  </span>
-                </span>
-              </h2>
-              <p className="lead mt-6">
-                Paper sizes, file formats, pricing, turnaround times and
-                delivery options will be added once confirmed by the team.
-              </p>
-            </div>
-
-            <div className="lg:col-span-6 lg:col-start-7" data-reveal>
-              <div className="border-t border-line">
-                {specifications.map((row) => (
-                  <div key={row.label} className="spec-row">
-                    <span className="micro text-muted">{row.label}</span>
-                    <span className="text-sm text-ink">{row.value}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="mono-note mt-5 max-w-md">
-                Indicative only — confirm with the studio before relying on any
-                specification, format or turnaround.
-              </p>
-            </div>
+              </span>
+            </h2>
+            <p className="lead mx-auto mt-6 max-w-xl">
+              Paper sizes, file formats, pricing, turnaround times and delivery
+              options will be added once confirmed by the team.
+            </p>
           </div>
+
+          <div className="mt-12 border-t border-line" data-reveal>
+            {specifications.map((row) => (
+              <div key={row.label} className="spec-row">
+                <span className="micro text-muted">{row.label}</span>
+                <span className="text-sm text-ink">{row.value}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="mono-note mx-auto mt-5 max-w-xl text-center">
+            Indicative only — confirm with the studio before relying on any
+            specification, format or turnaround.
+          </p>
         </div>
       </section>
 

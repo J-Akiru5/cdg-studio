@@ -8,37 +8,32 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer on-dark">
       <div className="shell">
-        <div className="border-b border-line-dark py-20 md:py-28">
-          <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
-            <div data-reveal>
-              <p className="eyebrow-row micro text-accent-soft">Next step</p>
-              <h2 className="h2 mt-7 max-w-3xl">
-                Let&rsquo;s make it <em>precise.</em>
-              </h2>
-              <p className="lead mt-7 max-w-md">
-                Have a drawing, a deadline, or an idea? Start with a simple
-                hello.
-              </p>
-            </div>
+        <div className="border-b border-line-dark py-20 text-center md:py-28">
+          <div data-reveal>
+            <p className="eyebrow-center micro text-accent-soft">Next step</p>
+            <h2 className="h2 mx-auto mt-7 max-w-3xl">
+              Let&rsquo;s make it <em>precise.</em>
+            </h2>
+            <p className="lead mx-auto mt-7 max-w-md">
+              Have a drawing, a deadline, or an idea? Start with a simple hello.
+            </p>
 
-            <div data-reveal>
-              <Magnetic strength={22} className="inline-block">
-                <Link href="/contact" className="circle-link group">
-                  <span>
-                    Start an
-                    <br />
-                    inquiry
-                    <br />
-                    <ArrowUpRight className="mx-auto mt-2 h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </span>
-                </Link>
-              </Magnetic>
-            </div>
+            <Magnetic strength={22} className="mt-10 inline-block">
+              <Link href="/contact" className="circle-link group">
+                <span>
+                  Start an
+                  <br />
+                  inquiry
+                  <br />
+                  <ArrowUpRight className="mx-auto mt-2 h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </span>
+              </Link>
+            </Magnetic>
           </div>
         </div>
 
         <div className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
-          <div className="md:col-span-5" data-reveal>
+          <div className="md:col-span-4" data-reveal>
             <Link
               href="/"
               className="brand flex items-center gap-3"
@@ -65,7 +60,7 @@ export default function SiteFooter() {
             </div>
           </div>
 
-          <div className="md:col-span-2 md:col-start-7" data-reveal>
+          <div className="md:col-span-2 md:col-start-6" data-reveal>
             <h3 className="micro text-muted-dark">Explore</h3>
             <div className="mt-5 flex flex-col gap-3">
               {nav.map((item) => (

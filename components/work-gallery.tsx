@@ -24,15 +24,6 @@ const filters = [
 
 type Filter = (typeof filters)[number];
 
-const layouts = [
-  "md:col-span-7",
-  "md:col-span-5 md:mt-24",
-  "md:col-span-5",
-  "md:col-span-7 md:mt-20",
-  "md:col-span-7",
-  "md:col-span-5 md:mt-24",
-];
-
 export default function WorkGallery() {
   const [filter, setFilter] = useState<Filter>("All");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -52,6 +43,13 @@ export default function WorkGallery() {
     filter === "All"
       ? projects
       : projects.filter((project) => project.category === filter);
+
+  const columnLayout =
+    filtered.length === 1
+      ? "columns-1 mx-auto max-w-[760px]"
+      : filtered.length === 2
+        ? "columns-1 sm:columns-2"
+        : "columns-1 sm:columns-2 xl:columns-3";
 
   const close = useCallback(() => {
     const panel = panelRef.current;
@@ -188,7 +186,7 @@ export default function WorkGallery() {
         </span>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-12 md:gap-y-4">
+      <div className={`mt-12 gap-8 ${columnLayout}`}>
         {filtered.map((project, index) => {
           const aspect =
             project.aspect === "portrait" ? "aspect-[4/5]" : "aspect-[4/3]";
@@ -197,7 +195,7 @@ export default function WorkGallery() {
             <button
               key={`${filter}-${project.slug}`}
               type="button"
-              className={`work-card work-grid-item group text-left ${layouts[index % layouts.length]}`}
+              className="work-card work-grid-item group mb-10 w-full break-inside-avoid text-left"
               style={{ "--i": index } as CSSProperties}
               data-cursor="view"
               onClick={(event) =>
@@ -209,7 +207,7 @@ export default function WorkGallery() {
                   src={project.image}
                   alt={project.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 55vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   className="object-cover"
                 />
                 <span className="work-overlay" aria-hidden="true" />
