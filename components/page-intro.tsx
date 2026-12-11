@@ -29,10 +29,7 @@ export default function PageIntro({
       </p>
 
       {aside ? (
-        <div
-          className="mx-auto mt-8 max-w-xl border-t border-line pt-4"
-          data-intro-fade
-        >
+        <div className="glass-note mx-auto mt-8 max-w-xl" data-intro-fade>
           {aside}
         </div>
       ) : null}

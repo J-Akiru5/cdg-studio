@@ -58,13 +58,25 @@ export default function InquiryCta({
         </div>
 
         <div
+          className="absolute inset-0 bg-gradient-to-b from-orange/15 via-transparent to-transparent mix-blend-soft-light"
+          aria-hidden="true"
+        />
+        <div
           className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
           aria-hidden="true"
         />
 
-        <div className="shell absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 pb-5">
-          <span className="micro text-cream">{caption}</span>
-          <span className="micro text-cream/70">PLACEHOLDER</span>
+        <div className="absolute inset-x-4 bottom-4 z-10 md:inset-x-6 md:bottom-6">
+          <div className="glass-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <span className="micro flex items-center gap-2">
+              <span
+                className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
+                aria-hidden="true"
+              />
+              {caption}
+            </span>
+            <span className="micro text-muted">PLACEHOLDER</span>
+          </div>
         </div>
       </div>
     </section>

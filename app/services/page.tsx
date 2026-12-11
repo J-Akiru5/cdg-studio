@@ -38,8 +38,17 @@ export default function ServicesPage() {
         }
       />
 
-      <section className="section-tight">
-        <div className="shell">
+      <section className="section-tight relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[10%] top-[10%] h-[560px] w-[560px] rounded-full bg-orange/25 blur-[130px]"
+        />
+        <div
+          aria-hidden="true"
+          className="dot-field pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-40"
+        />
+
+        <div className="shell relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <span className="micro text-muted">Selected capabilities</span>
             <span className="micro text-muted">
@@ -87,7 +96,7 @@ export default function ServicesPage() {
                   className="relative border-t border-line pt-6 md:border-0 md:pt-8"
                   data-reveal
                 >
-                  <span className="absolute -top-[4px] left-0 hidden h-[9px] w-[9px] rounded-full border border-accent bg-paper md:block" />
+                  <span className="absolute -top-[4px] left-0 hidden h-[9px] w-[9px] rounded-full border border-orange bg-paper md:block" />
                   <span className="micro text-accent">{step.no}</span>
                   <h3 className="h3 mt-4">{step.title}</h3>
                   <p className="small mt-2 max-w-[280px]">
@@ -100,8 +109,13 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section-rule">
-        <div className="shell">
+      <section className="section section-rule relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[12%] top-[20%] h-[520px] w-[520px] rounded-full bg-orange/20 blur-[130px]"
+        />
+
+        <div className="shell relative z-10">
           <div className="text-center">
             <p className="eyebrow-center micro text-accent">
               03 / A note on specifications
@@ -122,7 +136,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="mt-12 border-t border-line" data-reveal>
+          <div className="glass-panel glass-warm mt-12 p-6 md:p-10" data-reveal>
             {specifications.map((row) => (
               <div key={row.label} className="spec-row">
                 <span className="micro text-muted">{row.label}</span>

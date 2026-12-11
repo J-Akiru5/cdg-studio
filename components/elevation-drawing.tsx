@@ -3,13 +3,13 @@ export default function ElevationDrawing() {
     <svg
       viewBox="0 0 760 560"
       fill="none"
-      className="h-auto w-full text-paper"
+      className="h-auto w-full text-orange"
       aria-hidden="true"
     >
       <g
         stroke="currentColor"
         strokeWidth="1"
-        opacity="0.52"
+        opacity="0.72"
         strokeLinecap="square"
       >
         <path data-draw d="M30 500H730" />

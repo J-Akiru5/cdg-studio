@@ -120,7 +120,7 @@ export default function ContactForm() {
         ref={successRef}
         role="status"
         tabIndex={-1}
-        className="scroll-mt-28 border border-line bg-cream/40 p-6 focus:outline-none sm:p-10 lg:p-12"
+        className="glass-panel scroll-mt-28 p-6 focus:outline-none sm:p-10 lg:p-12"
       >
         <div className="flex items-start justify-between gap-4">
           <Check className="form-check h-14 w-14 text-accent" />
@@ -177,7 +177,7 @@ export default function ContactForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="border border-line bg-cream/40 p-6 sm:p-10 lg:p-12"
+      className="glass-panel p-6 sm:p-10 lg:p-12"
     >
       <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
         <span className="micro text-muted">Inquiry form</span>

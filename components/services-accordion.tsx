@@ -118,8 +118,9 @@ export default function ServicesAccordion() {
               inert={!isOpen}
             >
               <div className="acc-inner">
-                <div className="grid gap-8 pb-10 md:grid-cols-12 md:pl-[70px]">
-                  <div className="md:col-span-5">
+                <div className="glass-panel glass-warm mb-8 p-6 md:ml-[70px] md:p-8">
+                  <div className="relative z-10 grid gap-8 md:grid-cols-12">
+                    <div className="md:col-span-5">
                     <p className="body-copy">{service.description}</p>
                     <p className="mono-note mt-4 max-w-xs">{service.note}</p>
                     <Link href="/contact" className="text-link mt-6">
@@ -128,19 +129,20 @@ export default function ServicesAccordion() {
                     </Link>
                   </div>
 
-                  <ul className="md:col-span-4 md:col-start-8">
-                    {service.details.map((detail) => (
-                      <li
-                        key={detail}
-                        className="flex gap-3 border-b border-line py-2.5 text-sm"
-                      >
-                        <span className="text-accent" aria-hidden="true">
-                          /
-                        </span>
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
+                    <ul className="md:col-span-4 md:col-start-8">
+                      {service.details.map((detail) => (
+                        <li
+                          key={detail}
+                          className="flex gap-3 border-b border-line py-2.5 text-sm"
+                        >
+                          <span className="text-accent" aria-hidden="true">
+                            /
+                          </span>
+                          {detail}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>

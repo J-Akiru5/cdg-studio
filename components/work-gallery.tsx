@@ -12,6 +12,7 @@ import {
 import gsap from "gsap";
 import { ArrowUpRight, Close } from "@/components/icons";
 import { useLenisInstance } from "@/components/smooth-scroll";
+import WorkGlassLabel from "@/components/work-glass-label";
 import { projects, type Project } from "@/lib/content";
 
 const filters = [
@@ -211,19 +212,8 @@ export default function WorkGallery() {
                   className="object-cover"
                 />
                 <span className="work-overlay" aria-hidden="true" />
-                <span className="work-open">
-                  Open study
-                  <ArrowUpRight className="h-3 w-3" />
-                </span>
+                <WorkGlassLabel project={project} />
               </div>
-
-              <div className="mt-4 flex items-start justify-between gap-4">
-                <span className="micro work-index text-muted">
-                  STUDY {project.no} / {project.category.toUpperCase()}
-                </span>
-                <span className="micro text-muted">PLACEHOLDER</span>
-              </div>
-              <h3 className="h3 mt-2 text-[1.3rem]">{project.title}</h3>
             </button>
           );
         })}

@@ -44,8 +44,17 @@ export default function ContactPage() {
         }
       />
 
-      <section className="section-tight">
-        <div className="shell">
+      <section className="section-tight relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[8%] top-[18%] h-[560px] w-[560px] rounded-full bg-orange/25 blur-[130px]"
+        />
+        <div
+          aria-hidden="true"
+          className="dot-field pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-40"
+        />
+
+        <div className="shell relative z-10">
           <div className="text-center">
             <p className="eyebrow-center micro text-accent">Get in touch</p>
             <h2 className="h2 mx-auto mt-6 max-w-3xl">

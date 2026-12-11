@@ -63,15 +63,24 @@ export default function WorkPage() {
           />
         </div>
         <div
+          className="absolute inset-0 bg-gradient-to-b from-orange/15 via-transparent to-transparent mix-blend-soft-light"
+          aria-hidden="true"
+        />
+        <div
           className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent"
           aria-hidden="true"
         />
-        <div className="shell absolute inset-x-0 bottom-0 pb-7">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <span className="micro text-cream">
+
+        <div className="absolute inset-x-4 bottom-4 z-10 md:inset-x-6 md:bottom-6">
+          <div className="glass-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <span className="micro flex items-center gap-2">
+              <span
+                className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
+                aria-hidden="true"
+              />
               FIG. 04 — PROCESS / SITE
             </span>
-            <span className="micro text-cream/70">PLACEHOLDER IMAGE</span>
+            <span className="micro text-muted">PLACEHOLDER IMAGE</span>
           </div>
         </div>
       </section>

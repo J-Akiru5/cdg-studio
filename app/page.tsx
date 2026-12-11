@@ -5,6 +5,7 @@ import ElevationDrawing from "@/components/elevation-drawing";
 import HomeHero from "@/components/home-hero";
 import InquiryCta from "@/components/inquiry-cta";
 import Marquee from "@/components/marquee";
+import WorkGlassLabel from "@/components/work-glass-label";
 import { capabilities, projects } from "@/lib/content";
 
 export default function HomePage() {
@@ -14,8 +15,21 @@ export default function HomePage() {
 
       <Marquee />
 
-      <section className="section">
-        <div className="shell">
+      <section className="section relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[12%] top-[16%] h-[560px] w-[560px] rounded-full bg-orange/30 blur-[130px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[8%] bottom-[4%] h-[420px] w-[420px] rounded-full bg-accent/20 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="dot-field pointer-events-none absolute inset-x-0 top-0 h-[480px] opacity-50"
+        />
+
+        <div className="shell relative z-10">
           <div className="text-center">
             <p className="eyebrow-center micro text-accent">
               02 / Capabilities
@@ -79,8 +93,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="dark-band on-dark">
-        <div className="shell section">
+      <section className="dark-band on-dark relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[720px] w-[1100px] -translate-x-1/2 rounded-full bg-orange/25 blur-[150px]"
+        />
+
+        <div className="shell section relative z-10">
           <div className="text-center">
             <p className="eyebrow-center micro text-accent-soft">
               03 / The approach
@@ -109,17 +128,17 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mx-auto mt-16 max-w-[1100px]">
+          <div className="glass-dark mx-auto mt-16 max-w-[1100px] p-5 md:p-9">
             <ElevationDrawing />
-            <div className="mt-5 flex items-center justify-between gap-4 border-t border-line-dark pt-3">
-              <span className="micro text-muted-dark">
+            <div className="mt-5 flex items-center justify-between gap-4 border-t border-paper/10 pt-3">
+              <span className="micro text-paper/60">
                 FIG. 02 — NORTH ELEVATION
               </span>
-              <span className="micro text-muted-dark">SCALE 1:100</span>
+              <span className="micro text-paper/60">SCALE 1:100</span>
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-6 border-t border-line-dark pt-6 text-center">
+          <div className="mt-12 grid grid-cols-3 gap-6 border-t border-orange/25 pt-6 text-center">
             <div>
               <span className="micro text-muted-dark">Method</span>
               <p className="mt-2 text-sm">Think first</p>
@@ -175,19 +194,8 @@ export default function HomePage() {
                     className="object-cover"
                   />
                   <span className="work-overlay" aria-hidden="true" />
-                  <span className="work-open">
-                    View study
-                    <ArrowUpRight className="h-3 w-3" />
-                  </span>
+                  <WorkGlassLabel project={project} />
                 </div>
-
-                <div className="mt-4 flex items-start justify-between gap-4">
-                  <span className="micro work-index text-muted">
-                    STUDY {project.no} / {project.category.toUpperCase()}
-                  </span>
-                  <span className="micro text-muted">PLACEHOLDER</span>
-                </div>
-                <h3 className="h3 mt-2">{project.title}</h3>
               </Link>
             ))}
           </div>

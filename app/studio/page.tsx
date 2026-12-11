@@ -89,31 +89,35 @@ export default function StudioPage() {
           />
 
           <div className="shell absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 pb-5">
-            <div className="flex flex-col gap-2">
-              <span className="micro text-cream">
-                FIG. 05 — STUDIO / DAYLIGHT
-              </span>
-              <span className="micro text-cream/70">PLACEHOLDER</span>
+            <div className="glass-note flex flex-col gap-1.5">
+              <span className="micro">FIG. 05 — STUDIO / DAYLIGHT</span>
+              <span className="micro text-muted">PLACEHOLDER</span>
             </div>
 
-            <div className="h-24 w-24 rounded-full border border-cream/30 bg-paper/95 p-2 text-ink/70 shadow-[0_18px_40px_rgba(30,31,26,0.18)] md:h-32 md:w-32 md:p-3">
+            <div className="glass-orb h-24 w-24 p-2 text-ink/70 md:h-32 md:w-32 md:p-3">
               <RotatingSeal id="studio" className="h-full w-full" />
             </div>
           </div>
         </div>
 
         <div className="shell">
-          <div className="mt-16 grid grid-cols-3 divide-x divide-line border-y border-line">
-            {stats.map((stat) => (
-              <div key={stat.label} className="px-4 py-8 first:pl-0 md:px-8">
-                <span className="display block text-[clamp(2.8rem,4vw,4.5rem)] leading-none tracking-[-0.03em]">
-                  {stat.value}
-                </span>
-                <span className="micro mt-4 block text-muted">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
+          <div className="relative mt-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-10 -top-10 h-56 rounded-full bg-orange/20 blur-[90px]"
+            />
+            <div className="glass-panel glass-warm grid grid-cols-3 divide-x divide-line p-2 md:p-3">
+              {stats.map((stat) => (
+                <div key={stat.label} className="px-4 py-7 md:px-8">
+                  <span className="display block text-[clamp(2.8rem,4vw,4.5rem)] leading-none tracking-[-0.03em]">
+                    {stat.value}
+                  </span>
+                  <span className="micro mt-4 block text-muted">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
           <p className="mono-note mt-4 text-center">
@@ -170,8 +174,13 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="dark-band on-dark">
-        <div className="shell section text-center">
+      <section className="dark-band on-dark relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/20 blur-[140px]"
+        />
+
+        <div className="shell section relative z-10 text-center">
           <p className="eyebrow-center micro text-accent-soft">
             A studio note
           </p>

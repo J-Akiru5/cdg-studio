@@ -7,9 +7,15 @@ export default function HomeHero() {
     <section data-hero>
       <div className="hero-linear">
         <div className="shell hero-linear__inner">
-          <p className="eyebrow-center micro text-accent" data-hero-fade>
-            01 / A practice in making
-          </p>
+          <div className="glass-chip mx-auto w-fit" data-hero-fade>
+            <span
+              className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
+              aria-hidden="true"
+            />
+            <span className="micro text-ink">
+              01 / A practice in making
+            </span>
+          </div>
 
           <h1 className="h1-hero mx-auto mt-7 max-w-[2200px]">
             <span className="mask">
@@ -60,16 +66,24 @@ export default function HomeHero() {
         </div>
 
         <div
+          className="absolute inset-0 bg-gradient-to-b from-orange/20 via-transparent to-transparent mix-blend-soft-light"
+          aria-hidden="true"
+        />
+        <div
           className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"
           aria-hidden="true"
         />
 
-        <div className="absolute inset-x-0 bottom-0">
-          <div className="shell flex items-end justify-between gap-4 pb-5">
-            <span className="micro text-cream">
+        <div className="absolute inset-x-4 bottom-4 z-10 md:inset-x-6 md:bottom-6">
+          <div className="glass-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <span className="micro flex items-center gap-2">
+              <span
+                className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
+                aria-hidden="true"
+              />
               FIG. 01 — FORM / MATERIAL / DETAIL
             </span>
-            <span className="micro text-orange">CDG / 2026</span>
+            <span className="micro text-muted">CDG / 2026</span>
           </div>
         </div>
       </div>
