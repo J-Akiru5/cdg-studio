@@ -302,27 +302,31 @@ export type LandingRender = {
   src: string | null;
   alt: string;
   tone: "paper" | "orange" | "ink";
+  focus?: string;
 };
 
-// Set `src` to "/renders/render-01.jpg" etc. when Sir Charles provides the images.
+// Mock-up reference photography. Swap `src` for Sir Charles's renders when supplied.
 export const landingRenders: LandingRender[] = [
   {
     id: "01",
-    src: null,
-    alt: "Landing render 01 — architectural image to be provided by Sir Charles",
+    src: "/images/work-03.jpg",
+    alt: "White arched corridor with repeating ribs and a stone stair",
     tone: "paper",
+    focus: "50% 52%",
   },
   {
     id: "02",
-    src: null,
-    alt: "Landing render 02 — architectural image to be provided by Sir Charles",
+    src: "/images/work-02.jpg",
+    alt: "Glass-walled office corridor with black steel frames and pendant lighting",
     tone: "orange",
+    focus: "58% 50%",
   },
   {
     id: "03",
-    src: null,
-    alt: "Landing render 03 — architectural image to be provided by Sir Charles",
+    src: "/images/work-01.jpg",
+    alt: "Angular white facade with a glazed atrium and folded roof",
     tone: "ink",
+    focus: "62% 58%",
   },
 ];
 

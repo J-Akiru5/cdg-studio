@@ -17,6 +17,7 @@ export default function LandingRenderMosaic() {
               priority
               sizes="(max-width: 1023px) 34vw, 33vw"
               className="object-cover"
+              style={render.focus ? { objectPosition: render.focus } : undefined}
             />
           ) : (
             <>
