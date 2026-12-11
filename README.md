@@ -67,3 +67,11 @@ public/images/        local optimized photography
 ```
 
 Copy and placeholders are centralised in `lib/content.ts` so the discovery-meeting revisions stay quick.
+
+## Deployment
+
+- GitHub: [J-Akiru5/cdg-studio](https://github.com/J-Akiru5/cdg-studio) (private)
+- Vercel project: `cdg-studio` under `j-akiru5s-projects`
+- Production branch: `main`; `develop` is also eligible
+- All other branches are blocked from automatic deployment by `vercel.json`
+- No environment variables or backend are required
