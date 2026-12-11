@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import { useLenisInstance } from "@/components/smooth-scroll";
 import { nav as navItems } from "@/lib/content";
@@ -13,6 +13,9 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
   const lenis = useLenisInstance();
 
   useEffect(() => {
@@ -33,19 +36,80 @@ export default function SiteHeader() {
       return;
     }
 
+    previousFocus.current = document.activeElement as HTMLElement | null;
     lenis?.stop();
     document.body.style.overflow = "hidden";
 
+    const main = document.querySelector("main");
+    const footer = document.querySelector("footer");
+    main?.setAttribute("inert", "");
+    footer?.setAttribute("inert", "");
+
+    const menu = menuRef.current;
+    let focusAttempts = 0;
+    const focusTimer = window.setInterval(() => {
+      const link = menu?.querySelector<HTMLElement>(".mobile-menu-link");
+      if (!link) return;
+
+      link.focus({ preventScroll: true });
+      focusAttempts += 1;
+
+      const active = document.activeElement;
+      const settled =
+        active === link ||
+        focusAttempts > 12 ||
+        !menu ||
+        menu.getAttribute("data-open") !== "true" ||
+        (menu.contains(active) && active !== link);
+
+      if (settled) window.clearInterval(focusTimer);
+    }, 40);
+
+    const getFocusables = () => {
+      const items: HTMLElement[] = [];
+      if (toggleRef.current) items.push(toggleRef.current);
+      menu
+        ?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")
+        .forEach((element) => items.push(element));
+      return items;
+    };
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusables = getFocusables();
+      if (!focusables.length) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     window.addEventListener("keydown", onKey);
 
     return () => {
+      window.clearInterval(focusTimer);
       window.removeEventListener("keydown", onKey);
+      main?.removeAttribute("inert");
+      footer?.removeAttribute("inert");
       document.body.style.overflow = "";
       lenis?.start();
+
+      const target = previousFocus.current;
+      if (target && document.contains(target)) target.focus();
     };
   }, [open, lenis]);
 
@@ -71,6 +135,7 @@ export default function SiteHeader() {
             href="/"
             className="brand flex items-center gap-3"
             aria-label="CDG — home"
+            tabIndex={open ? -1 : undefined}
           >
             <span className="brand-mark" aria-hidden="true">
               C.
@@ -115,6 +180,7 @@ export default function SiteHeader() {
           </nav>
 
           <button
+            ref={toggleRef}
             type="button"
             className="menu-toggle lg:hidden"
             aria-expanded={open}
@@ -130,9 +196,14 @@ export default function SiteHeader() {
 
       <div
         id="mobile-menu"
+        ref={menuRef}
         className="mobile-menu lg:hidden"
         data-open={open}
         aria-hidden={!open}
+        role="dialog"
+        aria-modal={open ? true : undefined}
+        aria-label="Menu"
+        inert={!open}
       >
         <nav className="flex flex-col" aria-label="Mobile">
           {mobileItems.map((item, index) => (

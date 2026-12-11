@@ -118,7 +118,7 @@ export default function ServicesAccordion() {
               inert={!isOpen}
             >
               <div className="acc-inner">
-                <div className="glass-panel glass-warm mb-8 p-6 md:ml-[70px] md:p-8">
+                <div className="glass-panel mb-8 p-6 md:ml-[70px] md:p-8">
                   <div className="relative z-10 grid gap-8 md:grid-cols-12">
                     <div className="md:col-span-5">
                     <p className="body-copy">{service.description}</p>
@@ -172,7 +172,7 @@ export default function ServicesAccordion() {
           <span className="mono-note">
             {preview !== null ? `${services[preview].no} / PREVIEW` : "— / PREVIEW"}
           </span>
-          <span className="mono-note">PLACEHOLDER</span>
+          <span className="mono-note text-accent">CDG</span>
         </div>
       </div>
     </div>

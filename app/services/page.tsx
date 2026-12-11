@@ -19,7 +19,7 @@ export default function ServicesPage() {
           <>
             <span className="mask">
               <span className="mask-inner">Services with</span>
-            </span>
+            </span>{" "}
             <span className="mask">
               <span className="mask-inner">
                 <em>purpose.</em>
@@ -38,17 +38,8 @@ export default function ServicesPage() {
         }
       />
 
-      <section className="section-tight relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-[10%] top-[10%] h-[560px] w-[560px] rounded-full bg-orange/25 blur-[130px]"
-        />
-        <div
-          aria-hidden="true"
-          className="dot-field pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-40"
-        />
-
-        <div className="shell relative z-10">
+      <section className="section-tight">
+        <div className="shell">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <span className="micro text-muted">Selected capabilities</span>
             <span className="micro text-muted">
@@ -109,13 +100,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section-rule relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-[12%] top-[20%] h-[520px] w-[520px] rounded-full bg-orange/20 blur-[130px]"
-        />
-
-        <div className="shell relative z-10">
+      <section className="section section-rule">
+        <div className="shell">
           <div className="text-center">
             <p className="eyebrow-center micro text-accent">
               03 / A note on specifications
@@ -136,16 +122,22 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="glass-panel glass-warm mt-12 p-6 md:p-10" data-reveal>
-            {specifications.map((row) => (
-              <div key={row.label} className="spec-row">
-                <span className="micro text-muted">{row.label}</span>
-                <span className="text-sm text-ink">{row.value}</span>
-              </div>
-            ))}
+          <div className="relative mt-12" data-reveal>
+            <div
+              aria-hidden="true"
+              className="cut-37 pointer-events-none absolute -left-5 right-8 top-6 bottom-0 bg-orange"
+            />
+            <div className="glass-panel relative z-10 p-6 md:p-10">
+              {specifications.map((row) => (
+                <div key={row.label} className="spec-row">
+                  <span className="micro text-muted">{row.label}</span>
+                  <span className="text-sm text-ink">{row.value}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <p className="mono-note mx-auto mt-5 max-w-xl text-center">
+          <p className="mono-note relative z-10 mx-auto mt-5 max-w-xl text-center">
             Indicative only — confirm with the studio before relying on any
             specification, format or turnaround.
           </p>

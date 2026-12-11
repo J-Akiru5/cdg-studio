@@ -52,10 +52,17 @@ export default function ContactForm() {
     const panel = successRef.current;
     if (!panel) return;
 
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     if (lenis) {
       lenis.scrollTo(panel, { offset: -110, duration: 1.1 });
     } else {
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      panel.scrollIntoView({
+        behavior: reduce ? "auto" : "smooth",
+        block: "start",
+      });
     }
 
     panel.focus({ preventScroll: true });

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 import Cursor from "@/components/cursor";
@@ -10,23 +10,44 @@ import SiteHeader from "@/components/site-header";
 import SmoothScroll from "@/components/smooth-scroll";
 import { studio } from "@/lib/content";
 
-const instrument = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+const instrument = localFont({
+  src: [
+    {
+      path: "./fonts/instrument-serif-regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/instrument-serif-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-instrument",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans-variable.woff2",
+  weight: "100 1000",
+  style: "normal",
   variable: "--font-dm-sans",
   display: "swap",
 });
 
-const dmMono = DM_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
+const dmMono = localFont({
+  src: [
+    {
+      path: "./fonts/dm-mono-regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/dm-mono-medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-dm-mono",
   display: "swap",
 });
@@ -78,7 +99,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrument.variable} ${dmSans.variable} ${dmMono.variable}`}
     >
-      <body>
+      <body id="top">
         <a className="skip-link" href="#main">
           Skip to content
         </a>

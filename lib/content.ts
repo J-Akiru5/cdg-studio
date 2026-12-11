@@ -155,7 +155,7 @@ export const projects: Project[] = [
     alt: "Angular white building with a folded facade against a pale sky",
     aspect: "portrait",
     description:
-      "A study in massing, proportion and quiet geometry. A visual placeholder for approved project photography and confirmed project details.",
+      "A study in massing, proportion and quiet geometry.",
   },
   {
     slug: "material-light-structure",
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     alt: "Corridor framed in black steel and glass, with warm light beyond",
     aspect: "landscape",
     description:
-      "An interior study of frame, threshold and changing light. A visual placeholder for approved project photography and confirmed project details.",
+      "An interior study of frame, threshold and changing light.",
   },
   {
     slug: "lines-that-define-a-place",
@@ -183,7 +183,7 @@ export const projects: Project[] = [
     alt: "White arched corridor with a long sequence of receding arches",
     aspect: "portrait",
     description:
-      "A study in repetition, rhythm and the sequence of arrival. A visual placeholder for approved project photography and confirmed project details.",
+      "A study in repetition, rhythm and the sequence of arrival.",
   },
   {
     slug: "drawing-set-01",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     alt: "Architect hand drafting a floor plan on paper",
     aspect: "landscape",
     description:
-      "A documentation study in line weight, annotation and sheet order. A visual placeholder for approved project material and confirmed details.",
+      "A documentation study in line weight, annotation and sheet order.",
   },
   {
     slug: "reproduction-paper-study",
@@ -211,7 +211,7 @@ export const projects: Project[] = [
     alt: "Open notebook and fountain pen on a wooden desk",
     aspect: "landscape",
     description:
-      "A print study in paper stock, ink and the quiet weight of a finished document. A visual placeholder for approved print work and confirmed details.",
+      "A print study in paper stock, ink and the quiet weight of a finished document.",
   },
   {
     slug: "a-quieter-room",
@@ -225,7 +225,7 @@ export const projects: Project[] = [
     alt: "Pale studio lounge with soft seating, a green sofa and a sculptural floor lamp",
     aspect: "landscape",
     description:
-      "A study of daylight, surface and the everyday life of a room. A visual placeholder for approved project photography and confirmed project details.",
+      "A study of daylight, surface and the everyday life of a room.",
   },
 ];
 
@@ -295,6 +295,35 @@ export const stats = [
   { value: "—", label: "Years active" },
   { value: "—", label: "Projects" },
   { value: "—", label: "Team size" },
+];
+
+export type LandingRender = {
+  id: string;
+  src: string | null;
+  alt: string;
+  tone: "paper" | "orange" | "ink";
+};
+
+// Set `src` to "/renders/render-01.jpg" etc. when Sir Charles provides the images.
+export const landingRenders: LandingRender[] = [
+  {
+    id: "01",
+    src: null,
+    alt: "Landing render 01 — architectural image to be provided by Sir Charles",
+    tone: "paper",
+  },
+  {
+    id: "02",
+    src: null,
+    alt: "Landing render 02 — architectural image to be provided by Sir Charles",
+    tone: "orange",
+  },
+  {
+    id: "03",
+    src: null,
+    alt: "Landing render 03 — architectural image to be provided by Sir Charles",
+    tone: "ink",
+  },
 ];
 
 export const contactDetails = [

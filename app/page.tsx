@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import ElevationDrawing from "@/components/elevation-drawing";
 import HomeHero from "@/components/home-hero";
-import InquiryCta from "@/components/inquiry-cta";
 import Marquee from "@/components/marquee";
 import WorkGlassLabel from "@/components/work-glass-label";
 import { capabilities, projects } from "@/lib/content";
@@ -18,15 +17,7 @@ export default function HomePage() {
       <section className="section relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-[12%] top-[16%] h-[560px] w-[560px] rounded-full bg-orange/30 blur-[130px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-[8%] bottom-[4%] h-[420px] w-[420px] rounded-full bg-accent/20 blur-[110px]"
-        />
-        <div
-          aria-hidden="true"
-          className="dot-field pointer-events-none absolute inset-x-0 top-0 h-[480px] opacity-50"
+          className="cut-37 pointer-events-none absolute bottom-[6%] left-1/2 h-[340px] w-[62%] -translate-x-1/2 bg-orange"
         />
 
         <div className="shell relative z-10">
@@ -44,17 +35,9 @@ export default function HomePage() {
                 </span>
               </span>
             </h2>
-            <p
-              className="lead mx-auto mt-6 max-w-2xl"
-              data-reveal
-            >
-              A clear overview of the studio&rsquo;s core offerings. Categories
-              are provisional and will be revised after the client discovery
-              meeting.
-            </p>
           </div>
 
-          <div className="mt-14 grid gap-x-8 md:grid-cols-3">
+          <div className="mt-14 grid gap-x-8 gap-y-8 md:grid-cols-3">
             {capabilities.map((capability) => (
               <Link
                 key={capability.no}
@@ -83,23 +66,17 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col items-center gap-4 text-center">
+          <div className="mt-10 flex justify-center">
             <Link href="/services" className="text-link">
               See all services
               <ArrowUpRight className="arrow h-3 w-3" />
             </Link>
-            <span className="mono-note">Scope / to be confirmed</span>
           </div>
         </div>
       </section>
 
-      <section className="dark-band on-dark relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[720px] w-[1100px] -translate-x-1/2 rounded-full bg-orange/25 blur-[150px]"
-        />
-
-        <div className="shell section relative z-10">
+      <section className="dark-band on-dark">
+        <div className="shell section">
           <div className="text-center">
             <p className="eyebrow-center micro text-accent-soft">
               03 / The approach
@@ -114,12 +91,6 @@ export default function HomePage() {
                 </span>
               </span>
             </h2>
-            <p className="lead mx-auto mt-6 max-w-xl">
-              From technical accuracy to the finished sheet, every stage should
-              feel considered. CDG&rsquo;s story and exact service promise will
-              be shaped with the team.
-            </p>
-
             <div className="mt-8 flex justify-center">
               <Link href="/studio" className="btn btn-outline">
                 <span>Discover the studio</span>
@@ -138,20 +109,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-6 border-t border-orange/25 pt-6 text-center">
-            <div>
-              <span className="micro text-muted-dark">Method</span>
-              <p className="mt-2 text-sm">Think first</p>
-            </div>
-            <div>
-              <span className="micro text-muted-dark">Standard</span>
-              <p className="mt-2 text-sm">Check twice</p>
-            </div>
-            <div>
-              <span className="micro text-muted-dark">Output</span>
-              <p className="mt-2 text-sm">Finish well</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -164,10 +121,6 @@ export default function HomePage() {
             <h2 className="h2 mx-auto mt-6">
               Ideas, in <em>detail.</em>
             </h2>
-            <p className="lead mx-auto mt-5 max-w-xl">
-              A visual archive for form, documentation and print — a first look
-              at the work behind the sheets.
-            </p>
             <div className="mt-6">
               <Link href="/work" className="text-link">
                 View all studies
@@ -181,7 +134,7 @@ export default function HomePage() {
               <Link
                 key={project.slug}
                 href="/work"
-                className="work-card group"
+                className="work-card"
                 data-reveal
                 data-cursor="view"
               >
@@ -193,7 +146,6 @@ export default function HomePage() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover"
                   />
-                  <span className="work-overlay" aria-hidden="true" />
                   <WorkGlassLabel project={project} />
                 </div>
               </Link>
@@ -205,8 +157,6 @@ export default function HomePage() {
           </p>
         </div>
       </section>
-
-      <InquiryCta />
     </>
   );
 }

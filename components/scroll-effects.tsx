@@ -27,37 +27,38 @@ export default function ScrollEffects() {
           defaults: { ease: "power4.out" },
         });
 
-        tl.to(hero.querySelectorAll(".mask-inner"), {
-          y: 0,
-          duration: 1.15,
-          stagger: 0.1,
-        })
-          .fromTo(
-            hero.querySelector("[data-hero-media]"),
-            { clipPath: "inset(0 0 100% 0)" },
-            {
-              clipPath: "inset(0 0 0% 0)",
-              duration: 1.3,
-              ease: "power4.inOut",
-            },
-            0.1,
-          )
-          .fromTo(
-            hero.querySelector("[data-hero-img]"),
-            { scale: 1.16 },
-            { scale: 1, duration: 1.7 },
-            0.18,
-          )
-          .to(
-            hero.querySelectorAll("[data-hero-fade]"),
+        const masks = hero.querySelectorAll(".mask-inner");
+        if (masks.length > 0) {
+          tl.to(masks, {
+            y: 0,
+            duration: 1.15,
+            stagger: 0.1,
+          });
+        }
+
+        const panel = hero.querySelector("[data-hero-panel]");
+        if (panel) {
+          tl.fromTo(
+            panel,
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1.2 },
+            0.05,
+          );
+        }
+
+        const fades = hero.querySelectorAll("[data-hero-fade]");
+        if (fades.length > 0) {
+          tl.to(
+            fades,
             {
               opacity: 1,
               y: 0,
               duration: 0.9,
               stagger: 0.08,
             },
-            0.62,
+            0.5,
           );
+        }
       }
 
       /* -------------------------- page intro -------------------------- */
@@ -121,24 +122,6 @@ export default function ScrollEffects() {
             },
           });
         });
-
-      gsap.utils.toArray<HTMLElement>("[data-rule]").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: 1.2,
-            ease: "power3.out",
-            transformOrigin: "left center",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 94%",
-              once: true,
-            },
-          },
-        );
-      });
 
       /* --------------------------- parallax --------------------------- */
       gsap.utils

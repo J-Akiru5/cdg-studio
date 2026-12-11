@@ -3,27 +3,26 @@ import type { Project } from "@/lib/content";
 
 export default function WorkGlassLabel({ project }: { project: Project }) {
   return (
-    <div className="work-glass">
-      <div className="relative z-10">
-        <div className="flex items-center justify-between gap-3">
-          <span className="micro text-muted">
-            STUDY {project.no} / {project.category.toUpperCase()}
-          </span>
+    <span className="work-glass">
+      <span className="relative z-10 flex w-full items-center justify-between gap-4">
+        <span className="flex min-w-0 items-center gap-2.5">
+          <span className="micro text-ink">{project.no}</span>
           <span
             className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
             aria-hidden="true"
           />
-        </div>
-
-        <h3 className="h3 mt-2 text-[1.15rem]">{project.title}</h3>
-
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="micro text-muted">PLACEHOLDER</span>
-          <span className="work-glass-arrow">
-            <ArrowUpRight className="h-3 w-3" />
+          <span
+            className="h3 block truncate text-[1.05rem]"
+            title={project.title}
+          >
+            {project.title}
           </span>
-        </div>
-      </div>
-    </div>
+        </span>
+
+        <span className="work-glass-arrow">
+          <ArrowUpRight className="h-3 w-3" />
+        </span>
+      </span>
+    </span>
   );
 }

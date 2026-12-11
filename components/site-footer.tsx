@@ -7,47 +7,41 @@ import { nav, services, studio } from "@/lib/content";
 export default function SiteFooter() {
   return (
     <footer className="site-footer on-dark">
-      <div className="paper-tear" aria-hidden="true">
-        <svg viewBox="0 0 1440 26" preserveAspectRatio="none">
-          <path
-            d="M0 0H1440V8L1410 13L1380 9L1350 15L1320 10L1290 16L1260 8L1230 13L1200 9L1170 15L1140 10L1110 14L1080 8L1050 12L1020 9L990 16L960 10L930 13L900 8L870 14L840 9L810 15L780 10L750 13L720 8L690 14L660 9L630 15L600 10L570 13L540 8L510 14L480 9L450 15L420 10L390 13L360 8L330 14L300 9L270 15L240 10L210 13L180 8L150 14L120 9L90 15L60 10L30 13L0 9Z"
-            fill="currentColor"
-          />
-        </svg>
-      </div>
-
       <div className="shell">
         <div className="py-12 md:py-16">
-          <div className="glass-dark relative overflow-hidden px-6 py-14 text-center md:px-16 md:py-20">
+          <div className="grid md:grid-cols-12">
+            <div className="glass-dark relative overflow-hidden px-6 py-14 text-center md:col-span-9 md:px-16 md:py-20">
+              <div className="relative z-10" data-reveal>
+                <p className="eyebrow-center micro text-accent-soft">
+                  Next step
+                </p>
+                <h2 className="h2 mx-auto mt-7 max-w-3xl">
+                  Let&rsquo;s make it <em>precise.</em>
+                </h2>
+                <p className="lead mx-auto mt-7 max-w-md">
+                  Have a drawing, a deadline, or an idea? Start with a simple
+                  hello.
+                </p>
+
+                <Magnetic strength={22} className="mt-10 inline-block">
+                  <Link href="/contact" className="circle-link group">
+                    <span>
+                      Start an
+                      <br />
+                      inquiry
+                      <br />
+                      <ArrowUpRight className="mx-auto mt-2 h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    </span>
+                  </Link>
+                </Magnetic>
+              </div>
+            </div>
+
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/30 blur-[100px]"
+              className="cut-37 hidden bg-orange md:col-span-3 md:block"
             />
-
-            <div className="relative z-10" data-reveal>
-              <p className="eyebrow-center micro text-accent-soft">
-                Next step
-              </p>
-              <h2 className="h2 mx-auto mt-7 max-w-3xl">
-                Let&rsquo;s make it <em>precise.</em>
-              </h2>
-              <p className="lead mx-auto mt-7 max-w-md">
-                Have a drawing, a deadline, or an idea? Start with a simple
-                hello.
-              </p>
-
-              <Magnetic strength={22} className="mt-10 inline-block">
-                <Link href="/contact" className="circle-link group">
-                  <span>
-                    Start an
-                    <br />
-                    inquiry
-                    <br />
-                    <ArrowUpRight className="mx-auto mt-2 h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </span>
-                </Link>
-              </Magnetic>
-            </div>
+            <div aria-hidden="true" className="h-3 bg-orange md:hidden" />
           </div>
         </div>
 
@@ -145,7 +139,7 @@ export default function SiteFooter() {
             Designed with restraint / Built for clarity
           </span>
           <a
-            href="#main"
+            href="#top"
             className="micro text-muted-dark transition-colors hover:text-paper"
           >
             Back to top ↑

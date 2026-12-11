@@ -20,7 +20,7 @@ export default function StudioPage() {
           <>
             <span className="mask">
               <span className="mask-inner">Made with care.</span>
-            </span>
+            </span>{" "}
             <span className="mask">
               <span className="mask-inner">
                 <em>Built on precision.</em>
@@ -83,18 +83,16 @@ export default function StudioPage() {
             />
           </div>
 
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-ink/65 via-ink/5 to-transparent"
-            aria-hidden="true"
-          />
+          <div className="image-glass-band">
+            <span className="micro flex items-center gap-2">
+              <span
+                className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
+                aria-hidden="true"
+              />
+              FIG. 05 — STUDIO / DAYLIGHT
+            </span>
 
-          <div className="shell absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 pb-5">
-            <div className="glass-note flex flex-col gap-1.5">
-              <span className="micro">FIG. 05 — STUDIO / DAYLIGHT</span>
-              <span className="micro text-muted">PLACEHOLDER</span>
-            </div>
-
-            <div className="glass-orb h-24 w-24 p-2 text-ink/70 md:h-32 md:w-32 md:p-3">
+            <div className="glass-orb h-10 w-10 p-1.5 text-ink/70 md:h-12 md:w-12">
               <RotatingSeal id="studio" className="h-full w-full" />
             </div>
           </div>
@@ -104,9 +102,9 @@ export default function StudioPage() {
           <div className="relative mt-16">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-10 -top-10 h-56 rounded-full bg-orange/20 blur-[90px]"
+              className="cut-37 pointer-events-none absolute -left-5 right-8 top-6 bottom-0 bg-orange"
             />
-            <div className="glass-panel glass-warm grid grid-cols-3 divide-x divide-line p-2 md:p-3">
+            <div className="glass-panel relative z-10 grid grid-cols-3 divide-x divide-line p-2 md:p-3">
               {stats.map((stat) => (
                 <div key={stat.label} className="px-4 py-7 md:px-8">
                   <span className="display block text-[clamp(2.8rem,4vw,4.5rem)] leading-none tracking-[-0.03em]">
@@ -120,7 +118,7 @@ export default function StudioPage() {
             </div>
           </div>
 
-          <p className="mono-note mt-4 text-center">
+          <p className="mono-note relative z-10 mt-4 text-center">
             Figures withheld until confirmed by the studio.
           </p>
         </div>
@@ -174,13 +172,8 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="dark-band on-dark relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/20 blur-[140px]"
-        />
-
-        <div className="shell section relative z-10 text-center">
+      <section className="dark-band on-dark">
+        <div className="shell section text-center">
           <p className="eyebrow-center micro text-accent-soft">
             A studio note
           </p>

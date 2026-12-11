@@ -3,6 +3,7 @@ import Image from "next/image";
 import InquiryCta from "@/components/inquiry-cta";
 import PageIntro from "@/components/page-intro";
 import WorkGallery from "@/components/work-gallery";
+import { projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Selected work",
@@ -19,7 +20,7 @@ export default function WorkPage() {
           <>
             <span className="mask">
               <span className="mask-inner">Ideas, in</span>
-            </span>
+            </span>{" "}
             <span className="mask">
               <span className="mask-inner">
                 <em>detail.</em>
@@ -30,7 +31,9 @@ export default function WorkPage() {
         lead="A visual archive for completed projects, drawing samples, print work and studio process."
         aside={
           <>
-            <span className="micro text-muted">Studies / 06</span>
+            <span className="micro text-muted">
+              Studies / {String(projects.length).padStart(2, "0")}
+            </span>
             <p className="small mt-2">
               Visual placeholders for approved project material.
             </p>
@@ -62,26 +65,14 @@ export default function WorkPage() {
             className="object-cover muted-photo"
           />
         </div>
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-orange/15 via-transparent to-transparent mix-blend-soft-light"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent"
-          aria-hidden="true"
-        />
-
-        <div className="absolute inset-x-4 bottom-4 z-10 md:inset-x-6 md:bottom-6">
-          <div className="glass-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <span className="micro flex items-center gap-2">
-              <span
-                className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
-                aria-hidden="true"
-              />
-              FIG. 04 — PROCESS / SITE
-            </span>
-            <span className="micro text-muted">PLACEHOLDER IMAGE</span>
-          </div>
+        <div className="image-glass-band">
+          <span className="micro flex items-center gap-2">
+            <span
+              className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
+              aria-hidden="true"
+            />
+            FIG. 04 — PROCESS / SITE
+          </span>
         </div>
       </section>
 

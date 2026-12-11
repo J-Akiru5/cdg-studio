@@ -25,7 +25,7 @@ export default function ContactPage() {
           <>
             <span className="mask">
               <span className="mask-inner">Let&rsquo;s talk about</span>
-            </span>
+            </span>{" "}
             <span className="mask">
               <span className="mask-inner">
                 <em>your project.</em>
@@ -44,17 +44,8 @@ export default function ContactPage() {
         }
       />
 
-      <section className="section-tight relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-[8%] top-[18%] h-[560px] w-[560px] rounded-full bg-orange/25 blur-[130px]"
-        />
-        <div
-          aria-hidden="true"
-          className="dot-field pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-40"
-        />
-
-        <div className="shell relative z-10">
+      <section className="section-tight">
+        <div className="shell">
           <div className="text-center">
             <p className="eyebrow-center micro text-accent">Get in touch</p>
             <h2 className="h2 mx-auto mt-6 max-w-3xl">
@@ -112,11 +103,17 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="mt-16">
-            <ContactForm />
+          <div className="relative mt-16">
+            <div
+              aria-hidden="true"
+              className="cut-37 pointer-events-none absolute -left-5 right-8 top-6 bottom-0 bg-orange"
+            />
+            <div className="relative z-10">
+              <ContactForm />
+            </div>
           </div>
 
-          <p className="mono-note mx-auto mt-8 max-w-xl text-center">
+          <p className="mono-note relative z-10 mx-auto mt-8 max-w-xl text-center">
             Official email, business hours and a confirmed studio address will
             replace the placeholders above.
           </p>

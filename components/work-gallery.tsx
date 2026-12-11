@@ -55,8 +55,11 @@ export default function WorkGallery() {
   const close = useCallback(() => {
     const panel = panelRef.current;
     const backdrop = backdropRef.current;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-    if (!panel || !backdrop) {
+    if (reduce || !panel || !backdrop) {
       setActiveSlug(null);
       return;
     }
@@ -79,20 +82,28 @@ export default function WorkGallery() {
     closeRef.current?.focus();
 
     const previousFocus = lastFocused.current;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-    const timeline = gsap.timeline();
-    timeline
-      .fromTo(
-        backdrop,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.35, ease: "power2.out" },
-      )
-      .fromTo(
-        panel,
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
-        0.05,
-      );
+    if (reduce) {
+      gsap.set(backdrop, { opacity: 1 });
+      gsap.set(panel, { opacity: 1, y: 0 });
+    } else {
+      const timeline = gsap.timeline();
+      timeline
+        .fromTo(
+          backdrop,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.35, ease: "power2.out" },
+        )
+        .fromTo(
+          panel,
+          { opacity: 0, y: 28 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          0.05,
+        );
+    }
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -142,11 +153,17 @@ export default function WorkGallery() {
       (project) => project.slug === active.slug,
     );
     const next = projects[(index + 1) % projects.length];
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-    panelRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    panelRef.current?.scrollTo({
+      top: 0,
+      behavior: reduce ? "auto" : "smooth",
+    });
     setActiveSlug(next.slug);
 
-    if (panelRef.current) {
+    if (panelRef.current && !reduce) {
       gsap.fromTo(
         panelRef.current,
         { opacity: 0.5 },
@@ -157,6 +174,8 @@ export default function WorkGallery() {
 
   return (
     <>
+      <h2 className="sr-only">Selected studies</h2>
+
       <div className="flex flex-col gap-6 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter studies">
           {filters.map((value) => {
@@ -196,9 +215,10 @@ export default function WorkGallery() {
             <button
               key={`${filter}-${project.slug}`}
               type="button"
-              className="work-card work-grid-item group mb-10 w-full break-inside-avoid text-left"
+              className="work-card work-grid-item mb-10 w-full break-inside-avoid text-left"
               style={{ "--i": index } as CSSProperties}
               data-cursor="view"
+              aria-haspopup="dialog"
               onClick={(event) =>
                 openProject(project, event.currentTarget)
               }
@@ -211,7 +231,6 @@ export default function WorkGallery() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   className="object-cover"
                 />
-                <span className="work-overlay" aria-hidden="true" />
                 <WorkGlassLabel project={project} />
               </div>
             </button>
