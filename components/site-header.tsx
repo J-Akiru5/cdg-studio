@@ -55,7 +55,13 @@ export default function SiteHeader() {
         <div className="shell flex h-8 items-center justify-between">
           <span className="micro">Architecture / Design / Print</span>
           <span className="micro hidden lg:block">Iloilo, Philippines</span>
-          <span className="micro">Concept identity — details to follow</span>
+          <span className="micro flex items-center gap-2">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-orange"
+              aria-hidden="true"
+            />
+            Concept identity — details to follow
+          </span>
         </div>
       </div>
 

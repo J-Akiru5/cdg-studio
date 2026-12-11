@@ -69,7 +69,7 @@ export default function HomeHero() {
             <span className="micro text-cream">
               FIG. 01 — FORM / MATERIAL / DETAIL
             </span>
-            <span className="micro text-cream/80">CDG / 2026</span>
+            <span className="micro text-orange">CDG / 2026</span>
           </div>
         </div>
       </div>

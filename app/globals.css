@@ -16,6 +16,7 @@
   --color-line-dark: #3b3c35;
   --color-accent: #9f5941;
   --color-accent-soft: #c58a72;
+  --color-orange: #e9a162;
   --breakpoint-xs: 30rem;
 }
 
@@ -55,8 +56,8 @@
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-cream);
+    background: var(--color-orange);
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -276,12 +277,18 @@ html.lenis body {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--color-accent);
   flex: none;
 }
 
-.on-dark .eyebrow-center::before,
-.on-dark .eyebrow-center::after {
+.eyebrow-center::before {
+  background: var(--color-accent);
+}
+
+.eyebrow-center::after {
+  background: var(--color-orange);
+}
+
+.on-dark .eyebrow-center::before {
   background: var(--color-accent-soft);
 }
 
@@ -578,9 +585,13 @@ html.lenis body {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--color-accent);
+  background: var(--color-orange);
   transform: translateY(101%);
   transition: transform 0.5s var(--ease-out-expo);
+}
+
+.btn:hover {
+  color: var(--color-ink);
 }
 
 .btn:hover::before {
@@ -729,7 +740,7 @@ html.lenis body {
   inset: 0;
   background: radial-gradient(
     ellipse 62% 58% at 50% 0%,
-    rgba(159, 89, 65, 0.1),
+    rgba(233, 161, 98, 0.18),
     transparent 72%
   );
   pointer-events: none;
@@ -898,7 +909,7 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-cream);
+  color: var(--color-orange);
   font-family: var(--font-label);
   font-size: 9px;
   line-height: 1;
@@ -1039,9 +1050,9 @@ html.lenis body {
 }
 
 .service-row[data-open="true"] .service-plus {
-  background: transparent;
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-ink);
 }
 
 .service-row[data-open="true"] .service-plus svg {
@@ -1240,11 +1251,11 @@ html.lenis body {
 }
 
 .site-footer .circle-link::before {
-  background: var(--color-paper);
+  background: var(--color-orange);
 }
 
 .site-footer .circle-link:hover {
-  border-color: var(--color-paper);
+  border-color: var(--color-orange);
   color: var(--color-ink);
 }
 
@@ -1254,7 +1265,7 @@ html.lenis body {
   line-height: 0.68;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 240, 233, 0.16);
+  -webkit-text-stroke: 1px rgba(233, 161, 98, 0.24);
   user-select: none;
 }
 
@@ -1296,7 +1307,7 @@ html.lenis body {
 }
 
 .marquee-word .star {
-  color: var(--color-accent);
+  color: var(--color-orange);
   font-family: var(--font-label);
   font-size: 11px;
 }
@@ -1492,7 +1503,11 @@ html.has-custom-cursor select {
   z-index: 60;
   width: 100%;
   height: 2px;
-  background: var(--color-accent);
+  background: linear-gradient(
+    90deg,
+    var(--color-orange),
+    var(--color-accent)
+  );
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
