@@ -14,11 +14,11 @@
   --color-muted-dark: #a6a59b;
   --color-line: #d3d0c5;
   --color-line-dark: #3b3c35;
-  --color-accent: #9f5941;
-  --color-accent-soft: #c58a72;
+  --color-accent: #94513a;
+  --color-accent-soft: #bd7f68;
   --color-error: #8a4a35;
-  --color-orange: #e9a162;
-  --color-orange-deep: #c47437;
+  --color-orange: #d9893a;
+  --color-orange-deep: #a95d24;
   --breakpoint-xs: 30rem;
 }
 
@@ -1761,7 +1761,7 @@ html.lenis body {
   line-height: 0.68;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(233, 161, 98, 0.24);
+  -webkit-text-stroke: 1px rgba(217, 137, 58, 0.24);
   user-select: none;
 }
 
@@ -2013,7 +2013,7 @@ html.lenis body {
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid rgba(159, 89, 65, 0.55);
+  border: 1px solid rgba(148, 81, 58, 0.55);
   transition:
     width 0.35s var(--ease-out-expo),
     height 0.35s var(--ease-out-expo),

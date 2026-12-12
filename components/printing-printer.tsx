@@ -22,9 +22,15 @@ export default function PrintingPrinter() {
 
       <rect x="28" y="68" width="304" height="126" fill="#1e1f1a" />
       <rect x="28" y="68" width="304" height="126" fill="url(#print-halftone)" />
-      <rect x="58" y="114" width="244" height="12" fill="#c47437" />
+      <rect
+        x="58"
+        y="114"
+        width="244"
+        height="12"
+        fill="var(--color-orange-deep)"
+      />
       <rect x="58" y="88" width="56" height="10" fill="#f2f0e9" />
-      <circle cx="300" cy="94" r="6" fill="#e9a162" />
+      <circle cx="300" cy="94" r="6" fill="var(--color-orange)" />
       <rect x="272" y="110" width="30" height="7" fill="#f2f0e9" />
 
       <rect x="92" y="126" width="176" height="86" fill="#f2f0e9" stroke="#1e1f1a" />
