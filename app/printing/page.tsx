@@ -55,7 +55,7 @@ export default function PrintingPage() {
             <span>View the price list</span>
             <ArrowUpRight className="arrow h-3.5 w-3.5" />
           </a>
-          <Link href="/contact" className="btn-outline">
+          <Link href="/contact" className="btn btn-outline">
             <span>Ask about a print run</span>
             <ArrowUpRight className="arrow h-3.5 w-3.5" />
           </Link>
@@ -181,7 +181,7 @@ export default function PrintingPage() {
                   <span>Email the print shop</span>
                   <ArrowUpRight className="arrow h-3.5 w-3.5" />
                 </a>
-                <Link href="/contact" className="btn-outline">
+                <Link href="/contact" className="btn btn-outline">
                   <span>General inquiry</span>
                   <ArrowUpRight className="arrow h-3.5 w-3.5" />
                 </Link>
