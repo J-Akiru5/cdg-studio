@@ -119,6 +119,7 @@ export default function ContactForm() {
     setErrors({});
     setFirstName("");
     setStatus("idle");
+    window.setTimeout(() => document.getElementById("name")?.focus(), 60);
   };
 
   if (status === "success") {
@@ -168,7 +169,7 @@ export default function ContactForm() {
             ].map(([label, value]) => (
               <div
                 key={label}
-                className="grid grid-cols-[90px_1fr] gap-4 border-b border-line py-3 sm:grid-cols-[120px_1fr]"
+                className="grid grid-cols-1 gap-1 border-b border-line py-3 sm:grid-cols-[120px_1fr] sm:gap-4"
               >
                 <dt className="micro text-muted">{label}</dt>
                 <dd className="text-sm break-words">{value}</dd>
@@ -200,13 +201,15 @@ export default function ContactForm() {
             type="text"
             autoComplete="name"
             placeholder="Full name"
+            required
+            aria-required="true"
             value={values.name}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "name-error" : undefined}
             onChange={(event) => update("name", event.target.value)}
           />
           {errors.name ? (
-            <p id="name-error" className="text-[11px] text-accent">
+            <p id="name-error" className="text-[11px] text-error">
               {errors.name}
             </p>
           ) : null}
@@ -220,13 +223,15 @@ export default function ContactForm() {
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
+            required
+            aria-required="true"
             value={values.email}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
             onChange={(event) => update("email", event.target.value)}
           />
           {errors.email ? (
-            <p id="email-error" className="text-[11px] text-accent">
+            <p id="email-error" className="text-[11px] text-error">
               {errors.email}
             </p>
           ) : null}
@@ -273,6 +278,8 @@ export default function ContactForm() {
           id="message"
           name="message"
           rows={4}
+          required
+          aria-required="true"
           placeholder="A short description, size, quantity, deadline, or anything helpful..."
           value={values.message}
           aria-invalid={Boolean(errors.message)}
@@ -280,7 +287,7 @@ export default function ContactForm() {
           onChange={(event) => update("message", event.target.value)}
         />
         {errors.message ? (
-          <p id="message-error" className="text-[11px] text-accent">
+          <p id="message-error" className="text-[11px] text-error">
             {errors.message}
           </p>
         ) : null}

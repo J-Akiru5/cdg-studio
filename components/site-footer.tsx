@@ -116,7 +116,7 @@ export default function SiteFooter() {
               <span className="text-sm text-paper/80">{studio.location}</span>
               <Link
                 href="/contact"
-                className="text-link mt-3 w-fit border-line-dark text-paper"
+                className="footer-inquiry text-link mt-3 w-fit border-line-dark text-paper"
               >
                 Make an inquiry
                 <ArrowUpRight className="arrow h-3 w-3" />

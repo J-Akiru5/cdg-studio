@@ -104,7 +104,7 @@ export default function StudioPage() {
               aria-hidden="true"
               className="cut-37 pointer-events-none absolute -left-5 right-8 top-6 bottom-0 bg-orange"
             />
-            <div className="glass-panel relative z-10 grid grid-cols-3 divide-x divide-line p-2 md:p-3">
+            <div className="stats-grid glass-panel relative z-10 grid grid-cols-3 divide-x divide-line p-2 md:p-3">
               {stats.map((stat) => (
                 <div key={stat.label} className="px-4 py-7 md:px-8">
                   <span className="display block text-[clamp(2.8rem,4vw,4.5rem)] leading-none tracking-[-0.03em]">

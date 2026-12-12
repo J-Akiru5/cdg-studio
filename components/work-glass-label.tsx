@@ -12,7 +12,7 @@ export default function WorkGlassLabel({ project }: { project: Project }) {
             aria-hidden="true"
           />
           <span
-            className="h3 block truncate text-[1.05rem]"
+            className="work-title h3 block min-w-0 truncate text-[1.05rem]"
             title={project.title}
           >
             {project.title}

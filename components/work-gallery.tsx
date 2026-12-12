@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import {
   useCallback,
   useEffect,
@@ -162,6 +163,11 @@ export default function WorkGallery() {
       behavior: reduce ? "auto" : "smooth",
     });
     setActiveSlug(next.slug);
+    window.setTimeout(() => {
+      document
+        .getElementById("work-modal-title")
+        ?.focus({ preventScroll: true });
+    }, 60);
 
     if (panelRef.current && !reduce) {
       gsap.fromTo(
@@ -177,7 +183,11 @@ export default function WorkGallery() {
       <h2 className="sr-only">Selected studies</h2>
 
       <div className="flex flex-col gap-6 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter studies">
+        <div
+          className="filter-chips flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter studies"
+        >
           {filters.map((value) => {
             const count =
               value === "All"
@@ -238,7 +248,8 @@ export default function WorkGallery() {
         })}
       </div>
 
-      {active ? (
+      {active
+        ? createPortal(
         <div
           className="work-modal"
           role="dialog"
@@ -253,19 +264,21 @@ export default function WorkGallery() {
           />
 
           <div ref={panelRef} className="work-modal-panel">
-            <button
-              ref={closeRef}
-              type="button"
-              className="work-modal-close"
-              aria-label="Close study"
-              onClick={close}
-            >
-              <Close className="h-4 w-4" />
-            </button>
+            <div className="work-modal-toolbar">
+              <button
+                ref={closeRef}
+                type="button"
+                className="work-modal-close"
+                aria-label="Close study"
+                onClick={close}
+              >
+                <Close className="h-4 w-4" />
+              </button>
+            </div>
 
             <div className="grid md:grid-cols-12">
               <div className="bg-paper-deep md:col-span-7">
-                <div className="relative aspect-[4/5] md:aspect-auto md:h-full md:min-h-[560px]">
+                <div className="relative aspect-[4/3] sm:aspect-[4/5] md:aspect-auto md:h-full md:min-h-[560px]">
                   <Image
                     src={active.image}
                     alt={active.alt}
@@ -289,6 +302,7 @@ export default function WorkGallery() {
                 <h2
                   id="work-modal-title"
                   className="h2 mt-7 text-[clamp(2rem,3.4vw,3.1rem)]"
+                  tabIndex={-1}
                 >
                   {active.title}
                 </h2>
@@ -335,7 +349,8 @@ export default function WorkGallery() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );
