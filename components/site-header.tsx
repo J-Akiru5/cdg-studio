@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import BrandLogo from "@/components/brand-logo";
 import { ArrowUpRight } from "@/components/icons";
+import ThemeToggle from "@/components/theme-toggle";
 import { useLenisInstance } from "@/components/smooth-scroll";
 import { nav as navItems } from "@/lib/content";
 
@@ -152,7 +153,7 @@ export default function SiteHeader() {
           </Link>
 
           <nav
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-5 lg:flex xl:gap-8"
             aria-label="Primary"
           >
             {navItems.map((item) => {
@@ -182,6 +183,8 @@ export default function SiteHeader() {
               <span>Start an inquiry</span>
               <ArrowUpRight className="h-3 w-3" />
             </Link>
+
+            <ThemeToggle />
           </nav>
 
           <button
@@ -227,6 +230,11 @@ export default function SiteHeader() {
         </nav>
 
         <div className="grid gap-7 border-t border-line pt-7 xs:grid-cols-2">
+          <div className="flex items-center justify-between gap-4 xs:col-span-2">
+            <span className="micro text-muted">Appearance</span>
+            <ThemeToggle />
+          </div>
+
           <div>
             <p className="micro text-muted">Location</p>
             <p className="mt-2 text-sm">Iloilo, Philippines</p>

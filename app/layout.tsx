@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./theme.css";
 
 import Cursor from "@/components/cursor";
 import ScrollEffects from "@/components/scroll-effects";
@@ -79,7 +80,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#f2f0e9",
+  colorScheme: "light dark",
 };
+
+const themeInitScript = `(function(){var stored=null;try{stored=localStorage.getItem("cdg-theme");}catch(e){}var explicit=stored==="light"||stored==="dark";var theme=explicit?stored:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{var root=document.documentElement;root.setAttribute("data-theme",theme);root.setAttribute("data-theme-source",explicit?"user":"system");root.style.colorScheme=theme;var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute("content",theme==="dark"?"#121311":"#f2f0e9");}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -89,9 +93,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${instrument.variable} ${dmSans.variable} ${dmMono.variable}`}
     >
       <body id="top">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

@@ -1,0 +1,375 @@
+/* ------------------------------------------------------------------ */
+/*  Light / dark theme                                                 */
+/*  Loaded after globals.css. Light remains the default; dark is an    */
+/*  attribute-scoped token override on <html data-theme="dark">.       */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-paper: #121311;
+  --color-paper-deep: #1a1b17;
+  --color-cream: #f7f5ef;
+  --color-ink: #f2f0e9;
+  --color-ink-soft: #d8d6cd;
+  --color-muted: #a6a59b;
+  --color-muted-dark: #a6a59b;
+  --color-line: #3b3c35;
+  --color-line-dark: #3b3c35;
+  --color-accent: #d39b69;
+  --color-accent-soft: #d39b69;
+  --color-orange: #ee923d;
+  --color-orange-deep: #e0a05a;
+  --color-error: #f0a08a;
+  --glass-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] ::selection {
+  color: #121311;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Theme toggle                                                       */
+/* ------------------------------------------------------------------ */
+
+.theme-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-toggle__icon {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+}
+
+.theme-toggle__icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle__icon--moon {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Header                                                             */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .site-header {
+  border-bottom-color: rgba(242, 240, 233, 0.1);
+  background: rgba(18, 19, 17, 0.82);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .site-header[data-scrolled="true"] {
+  background: rgba(18, 19, 17, 0.97);
+}
+
+[data-theme="dark"] .nav-link {
+  color: #a6a59b;
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link[data-active="true"] {
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .nav-cta:hover {
+  color: var(--color-paper);
+}
+
+[data-theme="dark"] .mobile-menu {
+  background: rgba(18, 19, 17, 0.94);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Glass and paper surfaces                                           */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .glass-panel {
+  border-color: rgba(242, 240, 233, 0.13);
+  background: rgba(26, 27, 23, 0.74);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    var(--glass-shadow);
+}
+
+[data-theme="dark"] .glass-note {
+  border-color: rgba(242, 240, 233, 0.13);
+  background: rgba(26, 27, 23, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    4px 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .glass-dark {
+  border-color: rgba(242, 240, 233, 0.14);
+  background: rgba(26, 27, 23, 0.66);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .glass-orb {
+  border-color: rgba(242, 240, 233, 0.18);
+  background: rgba(18, 19, 17, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .cap-card {
+  border-color: rgba(242, 240, 233, 0.13);
+  background: rgba(26, 27, 23, 0.74);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .cap-card:hover {
+  background: rgba(26, 27, 23, 0.88);
+  border-color: var(--color-orange);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    8px 8px 0 rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .cap-card .cap-arrow {
+  background: rgba(242, 240, 233, 0.08);
+}
+
+[data-theme="dark"] .cap-card:hover .cap-arrow {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: #121311;
+}
+
+[data-theme="dark"] .work-glass,
+[data-theme="dark"] .image-glass-band {
+  background: rgba(18, 19, 17, 0.64);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .work-card:hover .work-glass,
+[data-theme="dark"] .work-card:focus-visible .work-glass {
+  background: rgba(18, 19, 17, 0.8);
+}
+
+[data-theme="dark"] .work-glass-arrow {
+  border-color: rgba(242, 240, 233, 0.28);
+}
+
+[data-theme="dark"] .work-card:hover .work-glass-arrow,
+[data-theme="dark"] .work-card:focus-visible .work-glass-arrow {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: #121311;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Buttons, chips and links                                           */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .btn {
+  color: var(--color-paper);
+}
+
+[data-theme="dark"] .btn:hover {
+  color: #121311;
+}
+
+[data-theme="dark"] .btn .animate-spin {
+  border-color: color-mix(in srgb, var(--color-paper) 40%, transparent);
+  border-top-color: var(--color-paper);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  color: var(--color-paper);
+}
+
+[data-theme="dark"] .filter-chip[data-active="true"],
+[data-theme="dark"] .chip[data-active="true"] {
+  color: var(--color-paper);
+}
+
+[data-theme="dark"] .filter-chip[data-active="true"] .count {
+  color: var(--color-paper);
+}
+
+[data-theme="dark"] .service-row[data-open="true"] .service-plus {
+  color: #121311;
+}
+
+[data-theme="dark"] .skip-link {
+  color: var(--color-paper);
+}
+
+[data-theme="dark"] .cursor-ring {
+  border-color: rgba(211, 155, 105, 0.55);
+}
+
+[data-theme="dark"] .cursor-label {
+  color: var(--color-paper);
+}
+
+[data-theme="dark"] .work-modal-close:hover {
+  color: var(--color-paper);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Forms                                                              */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field textarea {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-muted);
+}
+
+[data-theme="dark"] .field input::placeholder,
+[data-theme="dark"] .field textarea::placeholder {
+  color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Fixed dark surfaces stay dark                                      */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .on-dark,
+[data-theme="dark"] .site-footer,
+[data-theme="dark"] .dark-band {
+  --color-paper: #f2f0e9;
+  --color-paper-deep: #1a1b17;
+  --color-cream: #fbfaf6;
+  --color-ink: #1e1f1a;
+  --color-ink-soft: #2b2c26;
+  --color-muted: #a6a59b;
+  --color-muted-dark: #a6a59b;
+  --color-line: #3b3c35;
+  --color-line-dark: #3b3c35;
+  --color-accent: #d39b69;
+  --color-accent-soft: #d39b69;
+  --color-orange: #ee923d;
+  --color-orange-deep: #e0a05a;
+}
+
+[data-theme="dark"] .on-dark .btn-outline:hover {
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .dark-band .text-link:hover {
+  color: var(--color-accent-soft);
+  border-color: var(--color-accent-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Fixed-colour bands and illustrations                               */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .marquee {
+  --color-ink: #1e1f1a;
+  --color-accent: #8c4e17;
+  color: #1e1f1a;
+}
+
+[data-theme="dark"] .printing-masthead {
+  --color-ink: #1e1f1a;
+  --color-paper: #fbfaf6;
+  --color-accent: #8c4e17;
+  color: #1e1f1a;
+}
+
+[data-theme="dark"] .landing-render--orange {
+  color: #1e1f1a;
+}
+
+[data-theme="dark"] .landing-render--ink {
+  background: #2b2c26;
+  color: #f2f0e9;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Printing price list                                                */
+/* ------------------------------------------------------------------ */
+
+[data-theme="dark"] .print-price-panel {
+  border-color: var(--color-line);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .print-price-panel__head {
+  border-bottom-color: var(--color-line);
+}
+
+[data-theme="dark"] .printing-stamp--solid {
+  color: var(--color-paper);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mobile surfaces (blur is disabled in globals on small screens)     */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 1023px), (pointer: coarse) {
+  [data-theme="dark"] .site-header {
+    background: rgba(18, 19, 17, 0.97);
+  }
+
+  [data-theme="dark"] .site-header[data-scrolled="true"] {
+    background: rgba(18, 19, 17, 0.99);
+  }
+
+  [data-theme="dark"] .mobile-menu {
+    background: rgba(18, 19, 17, 0.99);
+  }
+
+  [data-theme="dark"] .glass-panel,
+  [data-theme="dark"] .glass-note {
+    background: rgba(26, 27, 23, 0.92);
+  }
+
+  [data-theme="dark"] .glass-dark {
+    background: rgba(26, 27, 23, 0.9);
+  }
+
+  [data-theme="dark"] .cap-card,
+  [data-theme="dark"] .cap-card:hover {
+    background: rgba(26, 27, 23, 0.92);
+  }
+
+  [data-theme="dark"] .cap-card .cap-arrow {
+    background: rgba(26, 27, 23, 0.82);
+  }
+
+  [data-theme="dark"] .glass-orb {
+    background: rgba(26, 27, 23, 0.9);
+  }
+
+  [data-theme="dark"] .work-glass,
+  [data-theme="dark"] .image-glass-band,
+  [data-theme="dark"] .work-card:hover .work-glass,
+  [data-theme="dark"] .work-card:focus-visible .work-glass {
+    background: rgba(18, 19, 17, 0.9);
+  }
+}
