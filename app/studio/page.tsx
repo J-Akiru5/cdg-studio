@@ -8,7 +8,7 @@ import { principles, stats } from "@/lib/content";
 export const metadata: Metadata = {
   title: "The studio",
   description:
-    "A concept studio profile for CDG — people, philosophy and a working approach built on clarity, precision, consistency and craft.",
+    "A concept studio profile for CAM Design Group - people, philosophy and a working approach built on clarity, precision, consistency and craft.",
 };
 
 export default function StudioPage() {
@@ -28,7 +28,7 @@ export default function StudioPage() {
             </span>
           </>
         }
-        lead="A studio profile for CDG — its people, philosophy, experience and approach."
+        lead="A studio profile for CAM Design Group — its people, philosophy, experience and approach."
         aside={
           <>
             <span className="micro text-muted">Identity / in progress</span>
@@ -61,7 +61,7 @@ export default function StudioPage() {
               communication and attention to detail.
             </p>
             <p className="small mx-auto mt-5 max-w-2xl">
-              This space will introduce the people and principles behind CDG.
+              This space will introduce the people and principles behind CAM Design Group.
               Company history, founder profile, professional credentials,
               location and years of operation are intentionally left open for
               the discovery meeting.

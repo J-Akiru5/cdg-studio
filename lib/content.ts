@@ -30,8 +30,8 @@ export type Service = {
 };
 
 export const studio = {
-  name: "CDG",
-  wordmark: "C.",
+  name: "CAM Design Group",
+  wordmark: "CDG",
   descriptor: "Architecture / Design / Print",
   tagline:
     "A considered approach to architectural work, technical documentation and print — shaped around the details that matter.",

@@ -6,7 +6,7 @@ import { contactDetails } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start an inquiry with CDG. Share a drawing, a deadline or an idea — the concept inquiry experience.",
+    "Start an inquiry with CAM Design Group. Share a drawing, a deadline or an idea - the concept inquiry experience.",
 };
 
 const beforeYouWrite = [

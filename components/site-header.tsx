@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import BrandLogo from "@/components/brand-logo";
 import { ArrowUpRight } from "@/components/icons";
 import { useLenisInstance } from "@/components/smooth-scroll";
 import { nav as navItems } from "@/lib/content";
@@ -136,14 +137,16 @@ export default function SiteHeader() {
           <Link
             href="/"
             className="brand flex items-center gap-3"
-            aria-label="CDG — home"
+            aria-label="CAM Design Group — home"
             tabIndex={open ? -1 : undefined}
           >
-            <span className="brand-mark" aria-hidden="true">
-              C.
-            </span>
+            <BrandLogo
+              variant="mark"
+              id="header"
+              className="brand-logo brand-logo--header"
+            />
             <span>
-              <span className="brand-name block">CDG</span>
+              <span className="brand-name block">CAM DESIGN GROUP</span>
               <span className="brand-sub block">Architecture / Design / Print</span>
             </span>
           </Link>

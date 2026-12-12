@@ -9,7 +9,7 @@ import { processSteps, specifications } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Architectural design, technical documentation, large-format printing and document services — a concept overview from CDG.",
+    "Architectural design, technical documentation, large-format printing and document services - a concept overview from CAM Design Group.",
 };
 
 export default function ServicesPage() {

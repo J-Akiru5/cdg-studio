@@ -327,7 +327,7 @@ export default function WorkGallery() {
                 </dl>
 
                 <p className="mono-note mt-6">
-                  Placeholder study — not a confirmed CDG project. Replace
+                  Placeholder study — not a confirmed CAM Design Group project. Replace
                   with approved project details before launch.
                 </p>
 

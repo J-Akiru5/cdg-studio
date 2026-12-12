@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "@/components/brand-logo";
 import { ArrowUpRight } from "@/components/icons";
 import LiveClock from "@/components/live-clock";
 import Magnetic from "@/components/magnetic";
@@ -50,13 +51,15 @@ export default function SiteFooter() {
             <Link
               href="/"
               className="brand flex items-center gap-3"
-              aria-label="CDG — home"
+              aria-label="CAM Design Group — home"
             >
-              <span className="brand-mark" aria-hidden="true">
-                C.
-              </span>
+              <BrandLogo
+                variant="mark"
+                id="footer"
+                className="brand-logo brand-logo--footer"
+              />
               <span>
-                <span className="brand-name block">CDG</span>
+                <span className="brand-name block">CAM DESIGN GROUP</span>
                 <span className="brand-sub block text-muted-dark">
                   Architecture / Design / Print
                 </span>
@@ -135,7 +138,7 @@ export default function SiteFooter() {
 
         <div className="flex flex-col gap-3 border-t border-line-dark py-6 sm:flex-row sm:items-center sm:justify-between">
           <span className="micro text-muted-dark">
-            © 2026 CDG — Concept prototype
+            © 2026 CAM Design Group — Concept prototype
           </span>
           <span className="micro hidden text-muted-dark md:block">
             Designed with restraint / Built for clarity

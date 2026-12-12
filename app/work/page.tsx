@@ -8,7 +8,7 @@ import { projects } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Selected work",
   description:
-    "A visual archive for completed projects, drawing samples, print work and studio process — a concept placeholder from CDG.",
+    "A visual archive for completed projects, drawing samples, print work and studio process - a concept placeholder from CAM Design Group.",
 };
 
 export default function WorkPage() {
@@ -47,7 +47,7 @@ export default function WorkPage() {
 
           <p className="mono-note mx-auto mt-12 max-w-2xl text-center">
             Portfolio images and captions are visual placeholders, not confirmed
-            CDG projects. Replace with approved client work before launch.
+            CAM Design Group projects. Replace with approved client work before launch.
           </p>
         </div>
       </section>

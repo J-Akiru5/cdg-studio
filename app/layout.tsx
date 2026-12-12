@@ -46,13 +46,13 @@ const dmMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "CDG — Architecture, Technical Design & Print",
-    template: "%s — CDG",
+    default: "CAM Design Group — Architecture, Technical Design & Print",
+    template: "%s — CAM Design Group",
   },
   description:
-    "CDG is a concept studio for architecture, technical documentation and large-format print. A considered approach to the details that matter.",
-  applicationName: "CDG Studio",
-  authors: [{ name: "CDG" }],
+    "CAM Design Group is a concept studio for architecture, technical documentation and large-format print. A considered approach to the details that matter.",
+  applicationName: "CAM Design Group",
+  authors: [{ name: "CAM Design Group" }],
   keywords: [
     "architecture",
     "technical documentation",
@@ -67,11 +67,11 @@ export const metadata: Metadata = {
     googleBot: { index: false, follow: false },
   },
   openGraph: {
-    title: "CDG — Architecture, Technical Design & Print",
+    title: "CAM Design Group — Architecture, Technical Design & Print",
     description: studio.tagline,
     type: "website",
     locale: "en_PH",
-    siteName: "CDG",
+    siteName: "CAM Design Group",
   },
 };
 
