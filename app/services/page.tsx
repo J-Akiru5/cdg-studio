@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import InquiryCta from "@/components/inquiry-cta";
 import PageIntro from "@/components/page-intro";
 import ServicesAccordion from "@/components/services-accordion";
+import { ArrowUpRight } from "@/components/icons";
 import { processSteps, specifications } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -48,6 +50,17 @@ export default function ServicesPage() {
           </div>
 
           <ServicesAccordion />
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
+            <p className="small max-w-md">
+              A3 and 20 × 30 printing, with plain, vellum and tracing-paper
+              options.
+            </p>
+            <Link href="/printing" className="text-link">
+              View the printing price list
+              <ArrowUpRight className="arrow h-3 w-3" />
+            </Link>
+          </div>
         </div>
       </section>
 

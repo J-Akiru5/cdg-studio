@@ -114,8 +114,8 @@ export default function ContactPage() {
           </div>
 
           <p className="mono-note relative z-10 mx-auto mt-8 max-w-xl text-center">
-            Official email, business hours and a confirmed studio address will
-            replace the placeholders above.
+            Printing services are on the second floor of Maryville Building,
+            Delgado Street. Walk in during studio hours.
           </p>
         </div>
       </section>

@@ -112,7 +112,9 @@ export default function SiteFooter() {
           <div className="md:col-span-3" data-reveal>
             <h3 className="micro text-muted-dark">Get in touch</h3>
             <div className="mt-5 flex flex-col gap-3">
-              <span className="text-sm text-paper/80">{studio.email}</span>
+              <span className="break-all text-sm text-paper/80">
+                {studio.email}
+              </span>
               <span className="text-sm text-paper/80">{studio.location}</span>
               <Link
                 href="/contact"

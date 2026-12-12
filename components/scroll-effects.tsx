@@ -14,6 +14,9 @@ export default function ScrollEffects() {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const lightweight = window.matchMedia(
+      "(max-width: 767px), (pointer: coarse)",
+    ).matches;
 
     if (reduce) return;
 
@@ -123,73 +126,83 @@ export default function ScrollEffects() {
           });
         });
 
-      /* --------------------------- parallax --------------------------- */
-      gsap.utils
-        .toArray<HTMLElement>("[data-parallax]")
-        .forEach((element) => {
-          const image = element.querySelector("img");
-          if (!image) return;
+      if (!lightweight) {
+        /* --------------------------- parallax --------------------------- */
+        gsap.utils
+          .toArray<HTMLElement>("[data-parallax]")
+          .forEach((element) => {
+            const image = element.querySelector("img");
+            if (!image) return;
 
+            gsap.fromTo(
+              image,
+              { yPercent: -4.5 },
+              {
+                yPercent: 4.5,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: element,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.7,
+                },
+              },
+            );
+          });
+
+        /* -------------------------- line drawings ----------------------- */
+        gsap.utils
+          .toArray<SVGElement>("svg")
+          .filter((svg) => svg.querySelector("[data-draw]"))
+          .forEach((svg) => {
+            const paths = svg.querySelectorAll<SVGPathElement>("[data-draw]");
+            const timeline = gsap.timeline({
+              scrollTrigger: {
+                trigger: svg,
+                start: "top 86%",
+                end: "bottom 45%",
+                scrub: 0.9,
+              },
+            });
+
+            paths.forEach((path) => {
+              const length = path.getTotalLength();
+              if (!length) return;
+
+              gsap.set(path, {
+                strokeDasharray: length,
+                strokeDashoffset: length,
+              });
+
+              timeline.to(
+                path,
+                { strokeDashoffset: 0, ease: "none", duration: 1 },
+                0,
+              );
+            });
+          });
+
+        /* ------------------------- process line ------------------------- */
+        const processLine = document.querySelector<HTMLElement>(
+          "[data-process-line]",
+        );
+
+        if (processLine?.parentElement) {
           gsap.fromTo(
-            image,
-            { yPercent: -4.5 },
+            processLine,
+            { scaleX: 0 },
             {
-              yPercent: 4.5,
+              scaleX: 1,
               ease: "none",
               scrollTrigger: {
-                trigger: element,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.7,
+                trigger: processLine.parentElement,
+                start: "top 82%",
+                end: "bottom 62%",
+                scrub: 0.8,
               },
             },
           );
-        });
-
-      /* -------------------------- line drawings ----------------------- */
-      gsap.utils.toArray<SVGPathElement>("[data-draw]").forEach((path) => {
-        const length = path.getTotalLength();
-        if (!length) return;
-
-        gsap.set(path, {
-          strokeDasharray: length,
-          strokeDashoffset: length,
-        });
-
-        const trigger = path.closest("svg") ?? path;
-
-        gsap.to(path, {
-          strokeDashoffset: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger,
-            start: "top 86%",
-            end: "bottom 45%",
-            scrub: 0.9,
-          },
-        });
-      });
-
-      /* ------------------------- process line ------------------------- */
-      const processLine = document.querySelector<HTMLElement>(
-        "[data-process-line]",
-      );
-
-      if (processLine?.parentElement) {
-        gsap.fromTo(
-          processLine,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: processLine.parentElement,
-              start: "top 82%",
-              end: "bottom 62%",
-              scrub: 0.8,
-            },
-          },
-        );
+        }
       }
     });
 

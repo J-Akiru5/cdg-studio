@@ -36,20 +36,12 @@ const dmSans = localFont({
 });
 
 const dmMono = localFont({
-  src: [
-    {
-      path: "./fonts/dm-mono-regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/dm-mono-medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
+  src: "./fonts/dm-mono-regular.woff2",
+  weight: "400",
+  style: "normal",
   variable: "--font-dm-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

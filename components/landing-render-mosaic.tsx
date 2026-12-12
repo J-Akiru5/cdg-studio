@@ -14,7 +14,9 @@ export default function LandingRenderMosaic() {
               src={render.src}
               alt={render.alt}
               fill
-              priority
+              preload={render.id === "02"}
+              loading={render.id === "02" ? undefined : "eager"}
+              fetchPriority={render.id === "02" ? undefined : "low"}
               sizes="(max-width: 1023px) 34vw, 33vw"
               className="object-cover"
               style={render.focus ? { objectPosition: render.focus } : undefined}

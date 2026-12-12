@@ -36,17 +36,97 @@ export const studio = {
   tagline:
     "A considered approach to architectural work, technical documentation and print — shaped around the details that matter.",
   location: "Iloilo, Philippines",
-  email: "To be provided",
-  hours: "To be confirmed",
+  email: "camdesigngroup@gmail.com",
+  hours: "Open 9AM–5PM",
   status: "Concept prototype · Details to be confirmed",
 };
 
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Printing", href: "/printing" },
   { label: "Selected work", href: "/work" },
   { label: "Studio", href: "/studio" },
 ];
+
+export type PrintPriceRow = {
+  label: string;
+  price: string;
+  note: string;
+};
+
+export type PrintPriceList = {
+  id: string;
+  size: string;
+  subtitle: string;
+  rows: PrintPriceRow[];
+};
+
+export const printingPrices: PrintPriceList[] = [
+  {
+    id: "a3",
+    size: "A3",
+    subtitle: "297 × 420 mm · per page",
+    rows: [
+      {
+        label: "Black & white",
+        price: "₱20",
+        note: "[₱20/plain sheet] & [₱60/vellum sheet]",
+      },
+      {
+        label: "Colored",
+        price: "₱25",
+        note: "[₱25/plain sheet] & [₱65/vellum sheet]",
+      },
+      {
+        label: "Half page (colored)",
+        price: "₱30",
+        note: "[₱30/plain sheet] & [₱75/vellum sheet]",
+      },
+      {
+        label: "Full page (colored)",
+        price: "₱60",
+        note: "[₱60/sheet] & [₱90/with perspective]",
+      },
+    ],
+  },
+  {
+    id: "20x30",
+    size: "20 × 30",
+    subtitle: "Large format · per page",
+    rows: [
+      {
+        label: "Black & white",
+        price: "₱40",
+        note: "[₱40/sheet] & [₱50/with perspective]",
+      },
+      {
+        label: "Colored",
+        price: "₱50",
+        note: "[₱50/with small perspective] & [₱90/with medium perspective] & [₱150/with half sheet coverage]",
+      },
+      {
+        label: "Full page (colored)",
+        price: "₱250",
+        note: "[₱250/with full graphics] & [₱350/with perspective as background]",
+      },
+      {
+        label: "Tracing paper",
+        price: "₱90",
+        note: "[₱90/sheet] & [₱100/with perspective]",
+      },
+    ],
+  },
+];
+
+export const printingContact = {
+  address:
+    "Second Floor, Maryville Building, Delgado St., 5000 Iloilo City, Western Visayas",
+  email: "camdesigngroup@gmail.com",
+  phones: ["0908 821 1397", "0917 322 7732"],
+  facebook: "facebook.com/camdesign",
+  hours: "Open 9AM–5PM · All visitors welcome",
+};
 
 export const capabilities = [
   {
@@ -71,7 +151,7 @@ export const capabilities = [
     title: "Large-format printing",
     description:
       "Plan printing and document reproduction for project teams and design professionals.",
-    href: "/services",
+    href: "/printing",
   },
 ];
 
@@ -120,7 +200,7 @@ export const services: Service[] = [
       "Multiple copies and quantity runs",
       "Paper and media selection",
     ],
-    note: "Supported paper sizes, media, colour options and turnaround to be confirmed.",
+    note: "A3 and 20 × 30 page rates are listed on the printing page. Confirm paper stock, file setup and turnaround with the print shop.",
     preview: "/images/preview-print.jpg",
     previewAlt: "Notebook and pen on a warm wooden desk",
   },
@@ -333,17 +413,17 @@ export const landingRenders: LandingRender[] = [
 export const contactDetails = [
   {
     label: "Email",
-    value: "To be provided",
-    note: "Official address to follow",
+    value: "camdesigngroup@gmail.com",
+    note: "Printing and studio inquiries",
   },
   {
     label: "Location",
     value: "Iloilo, Philippines",
-    note: "Concept location — to be confirmed",
+    note: "Maryville Building, Delgado St.",
   },
   {
     label: "Business hours",
-    value: "To be confirmed",
-    note: "Studio schedule to follow",
+    value: "Open 9AM–5PM",
+    note: "Walk-ins welcome",
   },
 ];

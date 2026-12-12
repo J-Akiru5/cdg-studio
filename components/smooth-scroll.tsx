@@ -28,8 +28,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-    if (reduce) return;
+    if (reduce || !finePointer) return;
 
     const instance = new Lenis({
       duration: 1.1,
@@ -57,8 +58,12 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!lenis) return;
-    lenis.scrollTo(0, { immediate: true });
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+      return;
+    }
+
+    window.scrollTo(0, 0);
   }, [pathname, lenis]);
 
   return (

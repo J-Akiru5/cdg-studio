@@ -230,7 +230,12 @@ export default function SiteHeader() {
           </div>
           <div>
             <p className="micro text-muted">Inquiries</p>
-            <p className="mt-2 text-sm">To be provided</p>
+            <a
+              href="mailto:camdesigngroup@gmail.com"
+              className="mt-2 block break-words text-sm"
+            >
+              camdesigngroup@gmail.com
+            </a>
           </div>
           <p className="micro text-muted xs:col-span-2">
             Concept prototype — details to be confirmed.
