@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandLogo from "@/components/brand-logo";
 import { ArrowUpRight } from "@/components/icons";
 import PrintingBarcode from "@/components/printing-barcode";
 import PrintingMap from "@/components/printing-map";
@@ -192,13 +193,11 @@ export default function PrintingPage() {
           </div>
 
           <div className="printing-brand-strip">
-            <div className="printing-brand-mark" aria-hidden="true">
-              <span className="printing-brand-mark__c">C</span>
-              <span className="printing-brand-bar" />
-              <span>D</span>
-              <span className="printing-brand-bar" />
-              <span>G</span>
-            </div>
+            <BrandLogo
+              variant="light"
+              layout="monogram"
+              className="printing-brand-lockup"
+            />
             <div className="printing-brand-copy">
               <p className="printing-brand-name">CAM Design Group</p>
               <p className="micro text-muted">

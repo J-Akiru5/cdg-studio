@@ -19,9 +19,8 @@ import { projects, type Project } from "@/lib/content";
 const filters = [
   "All",
   "Architecture",
+  "Interior",
   "Detail",
-  "Documentation",
-  "Print",
 ] as const;
 
 type Filter = (typeof filters)[number];
@@ -314,7 +313,7 @@ export default function WorkGallery() {
                     ["Tag", active.tag],
                     ["Year", active.year],
                     ["Location", active.location],
-                    ["Status", "Visual placeholder"],
+                    ["Status", "Selected work"],
                   ].map(([label, value]) => (
                     <div
                       key={label}
@@ -327,8 +326,8 @@ export default function WorkGallery() {
                 </dl>
 
                 <p className="mono-note mt-6">
-                  Placeholder study — not a confirmed CAM Design Group project. Replace
-                  with approved project details before launch.
+                  Selected work from the CAM Design Group archive. Project
+                  details and current availability on request.
                 </p>
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-5 pt-8">

@@ -8,7 +8,7 @@ import { projects } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Selected work",
   description:
-    "A visual archive for completed projects, drawing samples, print work and studio process - a concept placeholder from CAM Design Group.",
+    "Selected architecture and interior work from the CAM Design Group archive.",
 };
 
 export default function WorkPage() {
@@ -28,14 +28,14 @@ export default function WorkPage() {
             </span>
           </>
         }
-        lead="A visual archive for completed projects, drawing samples, print work and studio process."
+        lead="A selected archive of architecture and interior work from CAM Design Group."
         aside={
           <>
             <span className="micro text-muted">
-              Studies / {String(projects.length).padStart(2, "0")}
+              Projects / {String(projects.length).padStart(2, "0")}
             </span>
             <p className="small mt-2">
-              Visual placeholders for approved project material.
+              Selected work from the company archive.
             </p>
           </>
         }
@@ -46,8 +46,8 @@ export default function WorkPage() {
           <WorkGallery />
 
           <p className="mono-note mx-auto mt-12 max-w-2xl text-center">
-            Portfolio images and captions are visual placeholders, not confirmed
-            CAM Design Group projects. Replace with approved client work before launch.
+            Selected images from the CAM Design Group archive. Project details
+            and current availability on request.
           </p>
         </div>
       </section>
@@ -58,11 +58,11 @@ export default function WorkPage() {
       >
         <div className="absolute inset-0" data-parallax>
           <Image
-            src="/images/work-07.jpg"
-            alt="Construction site with steel reinforcement in progress"
+            src="/images/aerial.jpg"
+            alt="Aerial view of a curved-roof cruise terminal and waterfront"
             fill
             sizes="100vw"
-            className="object-cover muted-photo"
+            className="object-cover"
           />
         </div>
         <div className="image-glass-band">
@@ -71,7 +71,7 @@ export default function WorkPage() {
               className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
               aria-hidden="true"
             />
-            FIG. 04 — PROCESS / SITE
+            FIG. 04 — SITE / AERIAL
           </span>
         </div>
       </section>

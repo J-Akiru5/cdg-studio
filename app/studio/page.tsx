@@ -8,7 +8,7 @@ import { principles, stats } from "@/lib/content";
 export const metadata: Metadata = {
   title: "The studio",
   description:
-    "A concept studio profile for CAM Design Group - people, philosophy and a working approach built on clarity, precision, consistency and craft.",
+    "CAM Design Group is an Iloilo-based architecture, interior design and print practice founded in 2003.",
 };
 
 export default function StudioPage() {
@@ -31,9 +31,9 @@ export default function StudioPage() {
         lead="A studio profile for CAM Design Group — its people, philosophy, experience and approach."
         aside={
           <>
-            <span className="micro text-muted">Identity / in progress</span>
+            <span className="micro text-muted">Est. 2003 / Iloilo</span>
             <p className="small mt-2">
-              Company history and credentials to be confirmed.
+              Principal architect: Charles Alain L. Matiling.
             </p>
           </>
         }
@@ -57,14 +57,16 @@ export default function StudioPage() {
             </h2>
 
             <p className="lead mx-auto mt-6 max-w-2xl">
-              The strongest work is often the result of careful thinking, clear
-              communication and attention to detail.
+              From humble beginnings in 2003, CAM Design Group has provided
+              architecture, planning and construction administration services
+              across Iloilo and beyond.
             </p>
             <p className="small mx-auto mt-5 max-w-2xl">
-              This space will introduce the people and principles behind CAM Design Group.
-              Company history, founder profile, professional credentials,
-              location and years of operation are intentionally left open for
-              the discovery meeting.
+              We practice architecture, planning and design following the
+              principles of function, beauty, economy and consequence.
+            </p>
+            <p className="micro mt-6 text-muted">
+              Principal architect · Charles Alain L. Matiling
             </p>
           </div>
         </div>
@@ -75,8 +77,8 @@ export default function StudioPage() {
         >
           <div className="absolute inset-0" data-parallax>
             <Image
-              src="/images/studio-wide.jpg"
-              alt="Bright studio interior with a long table and pale pink chairs"
+              src="/images/studio-living.jpg"
+              alt="Warm living area with sea-facing glazing and soft daylight"
               fill
               sizes="100vw"
               className="object-cover"
@@ -89,7 +91,7 @@ export default function StudioPage() {
                 className="h-1.5 w-1.5 flex-none rounded-full bg-orange"
                 aria-hidden="true"
               />
-              FIG. 05 — STUDIO / DAYLIGHT
+              FIG. 05 — INTERIOR / DAYLIGHT
             </span>
 
             <div className="glass-orb h-10 w-10 p-1.5 text-ink/70 md:h-12 md:w-12">
@@ -119,7 +121,8 @@ export default function StudioPage() {
           </div>
 
           <p className="mono-note relative z-10 mt-4 text-center">
-            Figures withheld until confirmed by the studio.
+            Founded 2003 · 23 selected projects from the 2022 company profile.
+            Team size not published.
           </p>
         </div>
       </section>
@@ -178,11 +181,11 @@ export default function StudioPage() {
             A studio note
           </p>
           <blockquote className="h2 mx-auto mt-7 max-w-5xl">
-            &ldquo;The strongest work is often the result of careful thinking,
-            clear communication and attention to <em>detail.</em>&rdquo;
+            &ldquo;We practice architecture, planning and design following the
+            principles of function, beauty, economy and <em>consequence.</em>&rdquo;
           </blockquote>
           <p className="micro mt-8 text-muted-dark">
-            From the concept copy / to be expanded with the studio
+            CAM Design Group / Practice philosophy
           </p>
         </div>
       </section>

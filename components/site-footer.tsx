@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BrandLogo from "@/components/brand-logo";
 import { ArrowUpRight } from "@/components/icons";
 import LiveClock from "@/components/live-clock";
 import Magnetic from "@/components/magnetic";
@@ -50,19 +49,14 @@ export default function SiteFooter() {
           <div className="md:col-span-4" data-reveal>
             <Link
               href="/"
-              className="brand flex items-center gap-3"
+              className="brand footer-brand"
               aria-label="CAM Design Group — home"
             >
-              <BrandLogo
-                variant="mark"
-                id="footer"
-                className="brand-logo brand-logo--footer"
-              />
-              <span>
-                <span className="brand-name block">CAM DESIGN GROUP</span>
-                <span className="brand-sub block text-muted-dark">
-                  Architecture / Design / Print
-                </span>
+              <span className="footer-brand-name block">
+                CAM Design Group
+              </span>
+              <span className="footer-brand-sub block">
+                Architecture / Interior Design / Consultancy
               </span>
             </Link>
 
@@ -131,8 +125,12 @@ export default function SiteFooter() {
         </div>
 
         <div className="overflow-hidden border-t border-line-dark pt-10">
-          <div className="footer-wordmark select-none text-center" aria-hidden="true">
-            CDG
+          <div className="footer-wordmark select-none" aria-hidden="true">
+            <span className="footer-wordmark__c">C</span>
+            <span className="footer-wordmark__bar" />
+            <span className="footer-wordmark__letter">D</span>
+            <span className="footer-wordmark__bar" />
+            <span className="footer-wordmark__letter">G</span>
           </div>
         </div>
 

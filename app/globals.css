@@ -14,11 +14,11 @@
   --color-muted-dark: #a6a59b;
   --color-line: #d3d0c5;
   --color-line-dark: #3b3c35;
-  --color-accent: #94513a;
-  --color-accent-soft: #bd7f68;
-  --color-error: #8a4a35;
-  --color-orange: #d9893a;
-  --color-orange-deep: #a95d24;
+  --color-accent: #8c4e17;
+  --color-accent-soft: #d39b69;
+  --color-error: #8c3321;
+  --color-orange: #ee923d;
+  --color-orange-deep: #a25716;
   --breakpoint-xs: 30rem;
 }
 
@@ -68,6 +68,11 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
+  }
+
+  .on-dark :focus-visible,
+  .site-footer :focus-visible {
+    outline-color: var(--color-accent-soft);
   }
 
   a {
@@ -472,36 +477,50 @@ html.lenis body {
   letter-spacing: 0.14em;
 }
 
-.brand-logo {
+.brand-lockup {
   display: block;
   flex: none;
   color: currentColor;
-}
-
-.brand-logo--header {
-  width: 58px;
-  height: 38px;
-}
-
-.brand-logo--footer {
-  width: 64px;
-  height: 44px;
-}
-
-.brand-logo__cdg {
   font-family: var(--font-body);
-  font-size: 46px;
   font-weight: 300;
-  letter-spacing: 8px;
+}
+
+.brand-lockup--header {
+  width: 132px;
+  height: 40px;
+}
+
+.brand-lockup--footer {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+.brand-lockup__c {
+  fill: var(--color-orange);
+}
+
+.brand-lockup__letter,
+.brand-lockup__bar,
+.brand-lockup__name {
   fill: currentColor;
 }
 
-.brand-logo__name {
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 4px;
-  fill: currentColor;
+.brand-lockup__bar {
+  opacity: 0.9;
+}
+
+.brand-lockup__name {
+  letter-spacing: 8px;
+}
+
+.brand-lockup__descriptor {
+  fill: var(--color-muted);
+  font-family: var(--font-label);
+}
+
+.brand-lockup--dark .brand-lockup__descriptor {
+  fill: var(--color-muted-dark);
 }
 
 .brand-sub {
@@ -514,13 +533,55 @@ html.lenis body {
   color: var(--color-muted);
 }
 
+@media (max-width: 767px) {
+  .site-header .shell {
+    gap: 12px;
+  }
+
+  .brand-lockup--header {
+    width: 96px;
+    height: 30px;
+  }
+
+  .brand-name {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+
 @media (max-width: 379px) {
   .brand-sub {
     display: none;
   }
+}
 
+@media (max-width: 359px) {
   .site-header .shell {
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .site-header .brand {
+    gap: 8px;
+  }
+
+  .brand-lockup--header {
+    width: 84px;
+    height: 26px;
+  }
+
+  .brand-name {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-lockup--footer .brand-lockup__descriptor {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .brand-lockup--footer .brand-lockup__descriptor {
+    display: none;
   }
 }
 
@@ -1673,7 +1734,7 @@ html.lenis body {
 
 .field input[aria-invalid="true"],
 .field textarea[aria-invalid="true"] {
-  border-color: var(--color-accent);
+  border-color: var(--color-error);
 }
 
 .chip-option {
@@ -1754,15 +1815,57 @@ html.lenis body {
   border-color: var(--color-orange);
 }
 
+.footer-brand {
+  display: block;
+}
+
+.footer-brand-name {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.footer-brand-sub {
+  margin-top: 6px;
+  font-family: var(--font-label);
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted-dark);
+}
+
 .footer-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
   padding-bottom: 0.04em;
-  font-family: var(--font-display);
-  font-size: clamp(8rem, 26vw, 27rem);
-  line-height: 0.68;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(217, 137, 58, 0.24);
+  font-family: var(--font-body);
+  font-size: clamp(7rem, 24vw, 24rem);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
   user-select: none;
+}
+
+.footer-wordmark__c {
+  color: var(--color-orange);
+}
+
+.footer-wordmark__letter {
+  color: var(--color-paper);
+  opacity: 0.92;
+}
+
+.footer-wordmark__bar {
+  width: clamp(1px, 0.12vw, 2px);
+  height: 0.82em;
+  margin-inline: 0.05em;
+  background: var(--color-paper);
+  opacity: 0.6;
 }
 
 
@@ -2013,7 +2116,7 @@ html.lenis body {
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid rgba(148, 81, 58, 0.55);
+  border: 1px solid rgba(140, 78, 23, 0.55);
   transition:
     width 0.35s var(--ease-out-expo),
     height 0.35s var(--ease-out-expo),
@@ -2494,25 +2597,9 @@ html.has-custom-cursor select {
   padding: clamp(18px, 2.4vw, 28px);
 }
 
-.printing-brand-mark {
-  display: flex;
-  align-items: center;
-  gap: 0.08em;
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5vw, 4.8rem);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-}
-
-.printing-brand-mark__c {
-  color: var(--color-orange-deep);
-}
-
-.printing-brand-bar {
-  width: 1px;
-  height: 0.9em;
-  margin-inline: 0.08em;
-  background: var(--color-ink);
+.printing-brand-lockup {
+  width: 96px;
+  height: auto;
 }
 
 .printing-brand-copy {

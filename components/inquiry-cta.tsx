@@ -12,9 +12,9 @@ type InquiryCtaProps = {
 };
 
 export default function InquiryCta({
-  image = "/images/cta-wide.jpg",
-  alt = "Hand writing on a printed document at a desk",
-  caption = "FIG. 05 — PAPER / INK / DETAIL",
+  image = "/images/cta-night.jpg",
+  alt = "Night render of twin towers with illuminated searchlights",
+  caption = "FIG. 06 — NIGHT / RENDER",
   eyebrow = "05 / Start a conversation",
   heading = (
     <>

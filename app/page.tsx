@@ -153,7 +153,7 @@ export default function HomePage() {
           </div>
 
           <p className="mono-note mt-12 text-center">
-            Visual placeholders — not confirmed CAM Design Group projects.
+            Selected work from the CAM Design Group archive.
           </p>
         </div>
       </section>

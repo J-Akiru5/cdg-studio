@@ -119,7 +119,7 @@ export default function SiteHeader() {
       {!open ? (
         <div className="topline hidden md:block">
           <div className="shell flex h-8 items-center justify-between">
-            <span className="micro">Architecture / Design / Print</span>
+            <span className="micro">Architecture / Interior / Print</span>
             <span className="micro hidden lg:block">Iloilo, Philippines</span>
             <span className="micro flex items-center gap-2">
               <span
@@ -141,13 +141,13 @@ export default function SiteHeader() {
             tabIndex={open ? -1 : undefined}
           >
             <BrandLogo
-              variant="mark"
-              id="header"
-              className="brand-logo brand-logo--header"
+              variant="light"
+              layout="monogram"
+              className="brand-lockup--header"
             />
             <span>
               <span className="brand-name block">CAM DESIGN GROUP</span>
-              <span className="brand-sub block">Architecture / Design / Print</span>
+              <span className="brand-sub block">Architecture / Interior / Print</span>
             </span>
           </Link>
 
