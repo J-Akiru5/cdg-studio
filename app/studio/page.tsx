@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "@/components/icons";
 import InquiryCta from "@/components/inquiry-cta";
 import PageIntro from "@/components/page-intro";
 import RotatingSeal from "@/components/rotating-seal";
@@ -34,6 +36,12 @@ export default function StudioPage() {
             <span className="micro text-muted">Est. 2003 / Iloilo</span>
             <p className="small mt-2">
               Principal architect: Charles Alain L. Matiling.
+            </p>
+            <p className="mt-3">
+              <Link href="/about" className="text-link">
+                Meet the principal
+                <ArrowUpRight className="arrow h-3 w-3" />
+              </Link>
             </p>
           </>
         }
