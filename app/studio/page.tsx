@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import InquiryCta from "@/components/inquiry-cta";
 import PageIntro from "@/components/page-intro";
+import PrintingVisit from "@/components/printing-visit";
 import RotatingSeal from "@/components/rotating-seal";
 import { principles, stats } from "@/lib/content";
 
@@ -198,8 +199,10 @@ export default function StudioPage() {
         </div>
       </section>
 
+      <PrintingVisit />
+
       <InquiryCta
-        eyebrow="04 / Start a conversation"
+        eyebrow="05 / Start a conversation"
         heading={
           <>
             A studio built on

@@ -124,7 +124,8 @@ export const printingContact = {
     "Second Floor, Maryville Building, Delgado St., 5000 Iloilo City, Western Visayas",
   email: "camdesigngroup@gmail.com",
   phones: ["0908 821 1397", "0917 322 7732"],
-  facebook: "facebook.com/camdesign",
+  facebook: "https://www.facebook.com/CamDesignGroup",
+  facebookLabel: "facebook.com/CamDesignGroup",
   hours: "Open 9AM–5PM · All visitors welcome",
 };
 
