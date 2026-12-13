@@ -449,7 +449,7 @@
 .nextLink:hover {
   padding-inline: clamp(10px, 1.4vw, 18px);
   background: var(--color-ink);
-  color: var(--color-cream);
+  color: var(--color-paper);
 }
 
 .nextIndex {
@@ -458,7 +458,7 @@
 }
 
 .nextLink:hover .nextIndex {
-  color: var(--color-orange);
+  color: var(--color-paper);
 }
 
 .nextBody {
@@ -483,7 +483,8 @@
 }
 
 .nextLink:hover .nextCopy {
-  color: var(--color-muted-dark);
+  color: var(--color-paper);
+  opacity: 0.72;
 }
 
 .nextArrow {
@@ -503,7 +504,7 @@
   transform: translate(2px, -2px);
   border-color: var(--color-orange);
   background: var(--color-orange);
-  color: var(--color-ink);
+  color: #121311;
 }
 
 .sourceNote {

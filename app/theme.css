@@ -101,7 +101,7 @@
 }
 
 [data-theme="dark"] .mobile-menu {
-  background: rgba(18, 19, 17, 0.94);
+  background: #121311;
 }
 
 /* ------------------------------------------------------------------ */
@@ -109,16 +109,16 @@
 /* ------------------------------------------------------------------ */
 
 [data-theme="dark"] .glass-panel {
-  border-color: rgba(242, 240, 233, 0.13);
-  background: rgba(26, 27, 23, 0.74);
+  border-color: rgba(242, 240, 233, 0.16);
+  background: rgba(18, 19, 17, 0.96);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     var(--glass-shadow);
 }
 
 [data-theme="dark"] .glass-note {
-  border-color: rgba(242, 240, 233, 0.13);
-  background: rgba(26, 27, 23, 0.58);
+  border-color: rgba(242, 240, 233, 0.16);
+  background: rgba(18, 19, 17, 0.94);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     4px 4px 0 rgba(0, 0, 0, 0.28);
@@ -133,23 +133,23 @@
 }
 
 [data-theme="dark"] .glass-orb {
-  border-color: rgba(242, 240, 233, 0.18);
-  background: rgba(18, 19, 17, 0.52);
+  border-color: rgba(242, 240, 233, 0.2);
+  background: rgba(18, 19, 17, 0.88);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     4px 4px 0 rgba(0, 0, 0, 0.35);
 }
 
 [data-theme="dark"] .cap-card {
-  border-color: rgba(242, 240, 233, 0.13);
-  background: rgba(26, 27, 23, 0.74);
+  border-color: rgba(242, 240, 233, 0.16);
+  background: rgba(18, 19, 17, 0.94);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     6px 6px 0 rgba(0, 0, 0, 0.35);
 }
 
 [data-theme="dark"] .cap-card:hover {
-  background: rgba(26, 27, 23, 0.88);
+  background: rgba(18, 19, 17, 0.97);
   border-color: var(--color-orange);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -168,13 +168,13 @@
 
 [data-theme="dark"] .work-glass,
 [data-theme="dark"] .image-glass-band {
-  background: rgba(18, 19, 17, 0.64);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(18, 19, 17, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 [data-theme="dark"] .work-card:hover .work-glass,
 [data-theme="dark"] .work-card:focus-visible .work-glass {
-  background: rgba(18, 19, 17, 0.8);
+  background: rgba(18, 19, 17, 0.94);
 }
 
 [data-theme="dark"] .work-glass-arrow {
@@ -194,6 +194,10 @@
 
 [data-theme="dark"] .btn {
   color: var(--color-paper);
+}
+
+[data-theme="dark"] .btn-outline {
+  color: var(--color-ink);
 }
 
 [data-theme="dark"] .btn:hover {
@@ -250,7 +254,7 @@
 
 [data-theme="dark"] .field input::placeholder,
 [data-theme="dark"] .field textarea::placeholder {
-  color: var(--color-muted);
+  color: #c9c7bd;
 }
 
 /* ------------------------------------------------------------------ */
@@ -327,6 +331,27 @@
   color: var(--color-paper);
 }
 
+[data-theme="dark"] .print-map__streets path {
+  stroke: #3b3c35;
+}
+
+[data-theme="dark"] .print-map__street-lines path {
+  stroke: #f2f0e9;
+  opacity: 0.12;
+}
+
+[data-theme="dark"] .print-map__circle {
+  stroke: #f2f0e9;
+}
+
+[data-theme="dark"] .print-map__pin-label-bg {
+  fill: #f2f0e9;
+}
+
+[data-theme="dark"] .print-map__pin-label {
+  fill: #121311;
+}
+
 /* ------------------------------------------------------------------ */
 /*  Mobile surfaces (blur is disabled in globals on small screens)     */
 /* ------------------------------------------------------------------ */
@@ -341,35 +366,35 @@
   }
 
   [data-theme="dark"] .mobile-menu {
-    background: rgba(18, 19, 17, 0.99);
+    background: #121311;
   }
 
   [data-theme="dark"] .glass-panel,
   [data-theme="dark"] .glass-note {
-    background: rgba(26, 27, 23, 0.92);
+    background: rgba(18, 19, 17, 0.97);
   }
 
   [data-theme="dark"] .glass-dark {
-    background: rgba(26, 27, 23, 0.9);
+    background: rgba(18, 19, 17, 0.94);
   }
 
   [data-theme="dark"] .cap-card,
   [data-theme="dark"] .cap-card:hover {
-    background: rgba(26, 27, 23, 0.92);
+    background: rgba(18, 19, 17, 0.97);
   }
 
   [data-theme="dark"] .cap-card .cap-arrow {
-    background: rgba(26, 27, 23, 0.82);
+    background: rgba(18, 19, 17, 0.9);
   }
 
   [data-theme="dark"] .glass-orb {
-    background: rgba(26, 27, 23, 0.9);
+    background: rgba(18, 19, 17, 0.94);
   }
 
   [data-theme="dark"] .work-glass,
   [data-theme="dark"] .image-glass-band,
   [data-theme="dark"] .work-card:hover .work-glass,
   [data-theme="dark"] .work-card:focus-visible .work-glass {
-    background: rgba(18, 19, 17, 0.9);
+    background: rgba(18, 19, 17, 0.94);
   }
 }
