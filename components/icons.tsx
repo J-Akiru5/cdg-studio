@@ -68,6 +68,24 @@ export function Close({ className }: IconProps) {
   );
 }
 
+export function Facebook({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M9.4 14V8.8h1.8l.3-2H9.4V5.6c0-.6.2-1 1-1h1.1V2.8c-.2 0-.9-.1-1.7-.1-1.7 0-2.9 1-2.9 2.9v1.2H5.2v2h1.7V14h2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Check({ className }: IconProps) {
   return (
     <svg

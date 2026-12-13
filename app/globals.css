@@ -819,6 +819,25 @@ html.lenis body {
   color: var(--color-cream);
 }
 
+.btn-social {
+  background: var(--color-orange);
+  border: 1px solid var(--color-orange);
+  color: #121311;
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    box-shadow 0.35s var(--ease-out-expo);
+}
+
+.btn-social::before {
+  content: none;
+}
+
+.btn-social:hover {
+  color: #121311;
+  transform: translate(2px, -2px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
 .on-dark .btn-outline {
   color: var(--color-paper);
   border-color: rgba(242, 240, 233, 0.4);
