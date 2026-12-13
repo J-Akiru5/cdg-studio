@@ -91,10 +91,10 @@ export default function AboutPage() {
             <h1 id="about-title" className={styles.title}>
               <span className="mask">
                 <span className="mask-inner">The architect</span>
-              </span>
+              </span>{" "}
               <span className="mask">
                 <span className="mask-inner">behind the</span>
-              </span>
+              </span>{" "}
               <span className="mask">
                 <span className="mask-inner">
                   <em>practice.</em>
@@ -172,10 +172,10 @@ export default function AboutPage() {
             <h2 id="profile-heading" className={styles.profileTitle}>
               <span className="mask" data-scroll-mask>
                 <span className="mask-inner">From Iloilo</span>
-              </span>
+              </span>{" "}
               <span className="mask" data-scroll-mask>
                 <span className="mask-inner">to Manila,</span>
-              </span>
+              </span>{" "}
               <span className="mask" data-scroll-mask>
                 <span className="mask-inner">
                   and <em>back.</em>
@@ -238,7 +238,7 @@ export default function AboutPage() {
               <h2 id="timeline-heading" className={`h2 ${styles.timelineTitle}`}>
                 <span className="mask" data-scroll-mask>
                   <span className="mask-inner">A practice,</span>
-                </span>
+                </span>{" "}
                 <span className="mask" data-scroll-mask>
                   <span className="mask-inner">
                     in <em>sequence.</em>
@@ -330,7 +330,7 @@ export default function AboutPage() {
               <h2 id="clients-heading" className={`h2 ${styles.clientsTitle}`}>
                 <span className="mask" data-scroll-mask>
                   <span className="mask-inner">A selected</span>
-                </span>
+                </span>{" "}
                 <span className="mask" data-scroll-mask>
                   <span className="mask-inner">
                     <em>client list.</em>
@@ -369,7 +369,7 @@ export default function AboutPage() {
           <h2 id="next-heading" className={styles.nextTitle}>
             <span className="mask" data-scroll-mask>
               <span className="mask-inner">See the practice</span>
-            </span>
+            </span>{" "}
             <span className="mask" data-scroll-mask>
               <span className="mask-inner">
                 from another <em>angle.</em>
