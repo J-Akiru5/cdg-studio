@@ -5,10 +5,10 @@ import LandingRenderMosaic from "@/components/landing-render-mosaic";
 export default function HomeHero() {
   return (
     <section data-hero className="landing-hero">
-      <LandingRenderMosaic />
+      <div className="landing-grid">
+        <LandingRenderMosaic />
 
-      <div className="landing-panel" data-hero-panel>
-        <div className="landing-panel__paper">
+        <div className="landing-panel" data-hero-panel>
           <div className="landing-copy">
             <p className="micro text-accent" data-hero-fade>
               01 / A practice in making
@@ -50,6 +50,8 @@ export default function HomeHero() {
               </a>
             </div>
           </div>
+
+          <div className="landing-wedge" aria-hidden="true" />
         </div>
       </div>
     </section>

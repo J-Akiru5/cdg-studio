@@ -79,11 +79,7 @@ export default function PrintingVisit() {
         </div>
 
         <div className="printing-brand-strip">
-          <BrandLogo
-            variant="light"
-            layout="monogram"
-            className="printing-brand-lockup"
-          />
+          <BrandLogo layout="monogram" className="printing-brand-lockup" />
           <div className="printing-brand-copy">
             <p className="printing-brand-name">CAM Design Group</p>
             <p className="micro text-muted">

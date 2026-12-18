@@ -305,15 +305,6 @@
   color: #1e1f1a;
 }
 
-[data-theme="dark"] .landing-render--orange {
-  color: #1e1f1a;
-}
-
-[data-theme="dark"] .landing-render--ink {
-  background: #2b2c26;
-  color: #f2f0e9;
-}
-
 /* ------------------------------------------------------------------ */
 /*  Printing price list                                                */
 /* ------------------------------------------------------------------ */

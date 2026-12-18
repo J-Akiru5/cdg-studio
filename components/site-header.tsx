@@ -141,11 +141,7 @@ export default function SiteHeader() {
             aria-label="CAM Design Group — home"
             tabIndex={open ? -1 : undefined}
           >
-            <BrandLogo
-              variant="light"
-              layout="monogram"
-              className="brand-lockup--header"
-            />
+            <BrandLogo layout="monogram" className="brand-lockup--header" priority />
             <span>
               <span className="brand-name block">CAM DESIGN GROUP</span>
               <span className="brand-sub block">Architecture / Interior / Print</span>

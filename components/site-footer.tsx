@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "@/components/brand-logo";
 import { ArrowUpRight } from "@/components/icons";
 import LiveClock from "@/components/live-clock";
 import Magnetic from "@/components/magnetic";
@@ -124,14 +125,12 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="overflow-hidden border-t border-line-dark pt-10">
-          <div className="footer-wordmark select-none" aria-hidden="true">
-            <span className="footer-wordmark__c">C</span>
-            <span className="footer-wordmark__bar" />
-            <span className="footer-wordmark__letter">D</span>
-            <span className="footer-wordmark__bar" />
-            <span className="footer-wordmark__letter">G</span>
-          </div>
+        <div className="overflow-hidden border-t border-line-dark py-10 md:py-14">
+          <BrandLogo
+            variant="dark"
+            layout="full"
+            className="footer-lockup"
+          />
         </div>
 
         <div className="flex flex-col gap-3 border-t border-line-dark py-6 sm:flex-row sm:items-center sm:justify-between">
